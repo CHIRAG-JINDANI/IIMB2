@@ -1,6 +1,6 @@
-# Creek Yard (Vadodara) — Editorial Dining Website (`CHIRAG-JINDANI/IIMB2`)
+# Creekyard – Vadodara (`CHIRAG-JINDANI/IIMB2`)
 
-Responsive, multi-page static website for **Creek Yard**, a nature-framed, 100% vegetarian cafe and restaurant in Bhayli, Vadodara — built with semantic **HTML5**, custom **CSS3** design tokens, and modular **Vanilla JavaScript** for **GitHub Pages** (`https://chirag-jindani.github.io/IIMB2/`).
+Responsive, multi-page static website for **Creekyard – Vadodara** (Modern Indian Restaurant & Nature-Framed Cafe in Sevasi, Vadodara; 4.8/5 across 7,970+ Google reviews) — built with semantic **HTML5**, custom **CSS3** design tokens, and modular **Vanilla JavaScript** for **GitHub Pages** (`https://chirag-jindani.github.io/IIMB2/`).
 
 ## Pages Included
 - `index.html` — Full-length storytelling homepage (ticker, sticky header + drawer, waterfall hero, curved-arrow story chapters, staggered burgundy guest testimonials, 7-dot horizontal Menu Stars carousel, white black-bordered "talk of the town" press/ranking cards with modal, CTA & footer)

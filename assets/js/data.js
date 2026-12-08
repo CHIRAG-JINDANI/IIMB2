@@ -6,11 +6,15 @@
 
 window.SITE_DATA = {
   brand: {
-    name: "Creek Yard",
-    tagline: "Nature-Framed Cafe & All-Vegetarian Kitchen",
-    established: "Bhayli · Vadodara",
-    city: "Bhayli, Vadodara",
-    address: "Behind Devasay Regaliya, Opp. Anjana Hospital, Laxmipura – Bhayli, Vadodara",
+    name: "Creekyard",
+    tagline: "Modern Indian Restaurant & Nature-Framed Cafe",
+    established: "Sevasi · Vadodara",
+    city: "Sevasi, Vadodara",
+    address: "FP-127, TP-1, Behind Devasay Regaliya, Opp. Anjana Hospital, Sevasi, Vadodara, Gujarat 391101",
+    mapsUrl: "https://maps.app.goo.gl/Xda57vkPvFHyQMrd7",
+    coordinates: "22.3084115, 73.121436",
+    googleRating: "4.8 / 5",
+    totalReviews: "7,970+",
     hours: "Daily · 12:00 PM – Late Night (Weekend Live Music)",
     phone: "+91 265 240 0198",
     email: "hello@creekyard.example",
@@ -172,7 +176,7 @@ window.SITE_DATA = {
     {
       title: "Water Cascade & Lush Seating",
       category: "The Space",
-      caption: "Outdoor Waterfall Courtyard · Bhayli",
+      caption: "Outdoor Waterfall Courtyard · Sevasi",
       image: "assets/images/hero-interior.svg"
     },
     {
