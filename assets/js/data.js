@@ -94,7 +94,7 @@ window.SITE_DATA = {
       jain: true,
       badge: "Barista & Bar",
       description: "Slow-dripped dark roast over condensed milk alongside our signature house botanical coolers.",
-      image: "assets/images/hero-interior.svg"
+      image: "assets/images/menu-teatime.svg"
     },
     {
       id: "aamoor-mango-special",
@@ -119,7 +119,7 @@ window.SITE_DATA = {
         Service: "5/5",
         Atmosphere: "5/5"
       },
-      image: "assets/images/hero-interior.svg"
+      image: "assets/images/venue-lantern-bokeh.jpg"
     },
     {
       author: "Yash Thakkar",
@@ -130,7 +130,7 @@ window.SITE_DATA = {
         Service: "5/5",
         Atmosphere: "5/5"
       },
-      image: "assets/images/story-chandeliers.svg"
+      image: "assets/images/venue-tree-orbs.jpg"
     },
     {
       author: "Doshi Aanal",
@@ -141,7 +141,7 @@ window.SITE_DATA = {
         Service: "5/5",
         Atmosphere: "5/5"
       },
-      image: "assets/images/story-gallery-wall.svg"
+      image: "assets/images/venue-teal-booths.jpg"
     }
   ],
 
@@ -152,64 +152,100 @@ window.SITE_DATA = {
       source: "DineCard · Vadodara Lists",
       title: "#1 Late-Night Spot & #2 Family Dining in Vadodara",
       excerpt: "Ranked at the top of Vadodara's late-night dining guide and #2 runner-up among the city's best family-friendly restaurants.",
-      fullArticle: "Recognized by DineCard across two major Vadodara categories, Creek Yard pairs spacious outdoor garden and waterfall seating with an all-vegetarian menu spanning Indian tandoors, Italian pastas, and late-evening coffee.",
-      image: "assets/images/hero-interior.svg"
+      fullArticle: "Recognized by DineCard across two major Vadodara categories, Creekyard pairs spacious outdoor garden and waterfall seating with an all-vegetarian menu spanning Indian tandoors, Italian pastas, and late-evening coffee.",
+      image: "assets/images/venue-signage-moon.jpg"
     },
     {
       id: "press-masterarc",
       source: "Masterarc · Nature-Friendly Cafes",
       title: "Vadodara's Standout Nature-Framed Garden Cafe",
       excerpt: "Highlighted for its tranquil water cascade, open-air boho seating, lush plantation, and cozy photo-worthy corners.",
-      fullArticle: "Featured in Masterarc's roundup of nature-friendly cafes in Vadodara, Creek Yard turns an evening meal into an outdoor retreat—complete with flowing water, warm yellow hut lighting, and weekend acoustic music.",
-      image: "assets/images/story-chandeliers.svg"
+      fullArticle: "Featured in Masterarc's roundup of nature-friendly cafes in Vadodara, Creekyard turns an evening meal into an outdoor retreat—complete with flowing water, warm yellow hut lighting, and weekend acoustic music.",
+      image: "assets/images/venue-evening-hall.jpg"
     },
     {
       id: "press-rguru",
       source: "Restaurant Guru & Wheree",
       title: "Praised for Aesthetic Design, Ramen & Craft Beverages",
       excerpt: "Celebrated across city dining guides for its blend of modern architecture, natural greenery, ample parking, and attentive table service.",
-      fullArticle: "Included in Restaurant Guru's Vadodara ramen highlights and praised on Wheree for blending natural water elements with clean contemporary design, Creek Yard offers free 25–30 car parking and Jain-friendly customization.",
-      image: "assets/images/story-gallery-wall.svg"
+      fullArticle: "Included in Restaurant Guru's Vadodara ramen highlights and praised on Wheree for blending natural water elements with clean contemporary design, Creekyard offers free 25–30 car parking and Jain-friendly customization.",
+      image: "assets/images/venue-day-greenery.jpg"
     }
   ],
 
   /* Gallery Lookbook Tiles */
   galleryItems: [
     {
-      title: "Water Cascade & Lush Seating",
-      category: "The Space",
-      caption: "Outdoor Waterfall Courtyard · Sevasi",
-      image: "assets/images/hero-interior.svg"
+      title: "Stone Bridge Over the Creek",
+      category: "Creek & Garden",
+      caption: "Illuminated Water Cascade · Sevasi",
+      image: "assets/images/venue-creek-bridge.jpg"
     },
     {
-      title: "Warm Yellow Lights & Huts",
-      category: "The Space",
-      caption: "Evening Patio & Weekend Live Music",
-      image: "assets/images/story-chandeliers.svg"
+      title: "Twilight Creek & Palm Reflection",
+      category: "Creek & Garden",
+      caption: "Evening Blue Hour by the Water",
+      image: "assets/images/venue-creek-night.jpg"
     },
     {
-      title: "Cozy Corners & Indoor Booths",
-      category: "The Space",
-      caption: "Indoor Air-Conditioned Dining",
-      image: "assets/images/story-gallery-wall.svg"
+      title: "Lantern-Lit Garden Walkway",
+      category: "Creek & Garden",
+      caption: "Palm Avenue Into the Pavilion",
+      image: "assets/images/venue-lantern-path.jpg"
+    },
+    {
+      title: "Wicker Orbs Under the Tree Canopy",
+      category: "Evening Lights",
+      caption: "Open-Air Candlelight & Group Tables",
+      image: "assets/images/venue-tree-orbs.jpg"
+    },
+    {
+      title: "Woven Ceiling & Golden Pendants",
+      category: "Evening Lights",
+      caption: "Main Bamboo A-Frame Hall",
+      image: "assets/images/venue-lights-ceiling.jpg"
+    },
+    {
+      title: "Bamboo Lantern Dusk Glow",
+      category: "Evening Lights",
+      caption: "Warm Low-Light Ambience",
+      image: "assets/images/venue-lantern-bokeh.jpg"
+    },
+    {
+      title: "Teal Rope Sofas & Bamboo Canopy",
+      category: "The Pavilion",
+      caption: "Lounge Booths Inside the Pavilion",
+      image: "assets/images/venue-teal-booths.jpg"
+    },
+    {
+      title: "Sunlit A-Frame & Indoor Palms",
+      category: "The Pavilion",
+      caption: "Afternoon Dining & Rope Seating",
+      image: "assets/images/venue-pavilion-day.jpg"
+    },
+    {
+      title: "Open Pavilion View to the Trees",
+      category: "The Pavilion",
+      caption: "Airy Daytime Architecture",
+      image: "assets/images/venue-day-greenery.jpg"
+    },
+    {
+      title: "Moonlit Creekyard Entrance",
+      category: "Evening Lights",
+      caption: "Signature Marquee · Sevasi",
+      image: "assets/images/venue-signage-moon.jpg"
     },
     {
       title: "Surkh Paneer & Crispy Veg Bao",
       category: "From the Kitchen",
-      caption: "Charred Tandoor & Asian Starters",
+      caption: "Charred Tandoor & Asian Starters (Food Photo Slot)",
       image: "assets/images/menu-croissants.svg"
     },
     {
       title: "Ravioli, Lasagna & Seasonal AAMour",
       category: "From the Kitchen",
-      caption: "Handcrafted Mains & Desserts",
+      caption: "Handcrafted Mains & Desserts (Food Photo Slot)",
       image: "assets/images/menu-cake.svg"
-    },
-    {
-      title: "Vietnamese Iced Coffee & Coolers",
-      category: "Craft Beverages",
-      caption: "Sangaria, Black Beetle & Pina-Basil",
-      image: "assets/images/menu-teatime.svg"
     }
   ],
 
