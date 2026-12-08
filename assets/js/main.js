@@ -1,111 +1,14 @@
 /* ==========================================================================
-   CREEK YARD — Interactive UI, Carousel, Table Tray & Page Modules
+   CREEKYARD VADODARA — Interactive UI, Scrollable Menu Carousel & Gallery
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const DATA = window.SITE_DATA;
-  const TRAY_KEY = "creekyard_table_list_v1";
 
   /* ------------------------------------------------------------------------
-     1. Shortlist / Table Tray State (Persisted Across All Pages)
-     ------------------------------------------------------------------------ */
-  function loadTray() {
-    try {
-      const raw = localStorage.getItem(TRAY_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveTray(items) {
-    localStorage.setItem(TRAY_KEY, JSON.stringify(items));
-    renderTray();
-  }
-
-  function addToTray(itemId) {
-    const product = DATA.menuItems.find((m) => m.id === itemId);
-    if (!product) return;
-    const tray = loadTray();
-    const existing = tray.find((t) => t.id === itemId);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      tray.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        qty: 1
-      });
-    }
-    saveTray(tray);
-    openTray();
-  }
-
-  function updateTrayQty(itemId, delta) {
-    let tray = loadTray();
-    tray = tray
-      .map((item) => (item.id === itemId ? { ...item, qty: item.qty + delta } : item))
-      .filter((item) => item.qty > 0);
-    saveTray(tray);
-  }
-
-  function renderTray() {
-    const tray = loadTray();
-    const countEls = document.querySelectorAll("[data-tray-count]");
-    const totalCount = tray.reduce((sum, i) => sum + i.qty, 0);
-    countEls.forEach((el) => {
-      el.textContent = String(totalCount);
-    });
-
-    const listEl = document.getElementById("trayList");
-    const subtotalEl = document.getElementById("traySubtotal");
-    if (!listEl || !subtotalEl) return;
-
-    if (tray.length === 0) {
-      listEl.innerHTML =
-        '<p style="opacity:0.72;margin:1rem 0;">Your table shortlist is empty. Add starters, pizzas, pastas, or coolers to attach to a table booking.</p>';
-      subtotalEl.textContent = "₹ 0";
-      return;
-    }
-
-    let total = 0;
-    listEl.innerHTML = tray
-      .map((item) => {
-        total += item.price * item.qty;
-        return `
-          <div class="tray-item">
-            <div>
-              <strong style="font-family:var(--font-serif);font-size:1.12rem;">${escapeHtml(item.name)}</strong>
-              <div style="font-family:var(--font-mono);font-size:0.78rem;opacity:0.78;">₹ ${item.price} approx.</div>
-            </div>
-            <div class="tray-qty">
-              <button type="button" aria-label="Decrease ${escapeHtml(item.name)}" data-qty-id="${escapeHtml(item.id)}" data-delta="-1">−</button>
-              <span style="font-family:var(--font-mono);min-width:1.4rem;text-align:center;">${item.qty}</span>
-              <button type="button" aria-label="Increase ${escapeHtml(item.name)}" data-qty-id="${escapeHtml(item.id)}" data-delta="1">+</button>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    subtotalEl.textContent = `₹ ${total.toLocaleString("en-IN")}`;
-  }
-
-  function openTray() {
-    document.getElementById("trayDrawer")?.classList.add("is-open");
-    document.getElementById("trayBackdrop")?.classList.add("is-open");
-  }
-
-  function closeTray() {
-    document.getElementById("trayDrawer")?.classList.remove("is-open");
-    document.getElementById("trayBackdrop")?.classList.remove("is-open");
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Navigation Drawer + Sticky Header Scroll State
+     1. Navigation Drawer + Sticky Header Scroll State
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const header = document.querySelector(".site-header");
@@ -139,41 +42,16 @@
       });
     });
 
-    document.getElementById("trayOpenBtn")?.addEventListener("click", openTray);
-    document.getElementById("trayCloseBtn")?.addEventListener("click", closeTray);
-    document.getElementById("trayBackdrop")?.addEventListener("click", closeTray);
-
-    document.getElementById("trayInquiryBtn")?.addEventListener("click", () => {
-      closeTray();
-      window.location.href = "contact.html?from=tray";
-    });
-
-    document.addEventListener("click", (e) => {
-      const addBtn = e.target.closest("[data-add-id]");
-      if (addBtn) {
-        addToTray(addBtn.getAttribute("data-add-id"));
-        return;
-      }
-
-      const qtyBtn = e.target.closest("[data-qty-id]");
-      if (qtyBtn) {
-        const id = qtyBtn.getAttribute("data-qty-id");
-        const delta = Number(qtyBtn.getAttribute("data-delta"));
-        updateTrayQty(id, delta);
-      }
-    });
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         drawer?.classList.remove("is-open");
-        closeTray();
         closeModal();
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     3. Editorial Modal (Press Articles + Gallery Lightbox)
+     2. Editorial Modal (Press Articles + Photo Lightbox)
      ------------------------------------------------------------------------ */
   function openModal(htmlContent) {
     const overlay = document.getElementById("editorialModal");
@@ -199,7 +77,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Homepage Renderers: Testimonials, Carousel (7 dots + arrows), Press
+     3. Homepage Renderers: Testimonials, Native Scrollable Food Carousel, Press
      ------------------------------------------------------------------------ */
   function renderTestimonials() {
     const grid = document.getElementById("testimonialGrid");
@@ -229,102 +107,78 @@
       .join("");
   }
 
-  function initMenuCarousel() {
-    const track = document.getElementById("menuCarouselTrack");
+  function initFoodCarousel() {
+    const viewport = document.getElementById("foodCarouselViewport");
     const dotsWrap = document.getElementById("carouselDots");
     const prevBtn = document.getElementById("carouselPrev");
     const nextBtn = document.getElementById("carouselNext");
-    if (!track || !dotsWrap || !DATA) return;
+    const countNote = document.getElementById("foodCountNote");
+    if (!viewport || !DATA) return;
 
-    const stars = DATA.menuItems.slice(0, 7);
+    const photos = DATA.foodCarouselPhotos;
+    if (countNote) {
+      countNote.textContent = `${photos.length} plates · Scroll horizontally`;
+    }
 
-    track.innerHTML = stars
+    viewport.innerHTML = photos
       .map(
-        (item) => `
-        <article class="menu-star-card">
-          <div class="menu-star-card__img">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
-            <span class="diet-badge">${item.jain ? "Veg · Jain Opt." : "Pure Veg"} · ${escapeHtml(item.badge)}</span>
-          </div>
-          <div class="menu-star-card__body">
-            <span class="menu-star-card__category">${escapeHtml(item.category)}</span>
-            <h3 class="menu-star-card__name">${escapeHtml(item.name)}</h3>
-            <p class="menu-star-card__desc">${escapeHtml(item.description)}</p>
-            <div class="menu-star-card__foot">
-              <span class="price-tag">₹ ${item.price}</span>
-              <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Shortlist</button>
-            </div>
-          </div>
-        </article>
+        (src, idx) => `
+        <figure class="food-photo-card" data-food-idx="${idx}">
+          <img src="${escapeHtml(src)}" alt="Creekyard culinary creation ${idx + 1}" loading="lazy" />
+        </figure>
       `
       )
       .join("");
 
-    dotsWrap.innerHTML = stars
-      .map(
-        (_, idx) =>
-          `<button type="button" class="carousel-dot ${idx === 0 ? "is-active" : ""}" aria-label="Show item ${idx + 1}" data-dot-index="${idx}"></button>`
-      )
-      .join("");
+    // 7 Pali-Bhavan style indicator dots mapped across the horizontal scroll range
+    const dotCount = 7;
+    if (dotsWrap) {
+      dotsWrap.innerHTML = Array.from({ length: dotCount }, (_, idx) =>
+        `<button type="button" class="carousel-dot ${idx === 0 ? "is-active" : ""}" aria-label="Jump to section ${idx + 1}" data-dot-index="${idx}"></button>`
+      ).join("");
 
-    let activeIndex = 0;
-
-    function updateCarousel() {
-      const cards = track.querySelectorAll(".menu-star-card");
-      if (!cards.length) return;
-      const gap = parseFloat(getComputedStyle(track).gap) || 20;
-      const cardWidth = cards[0].getBoundingClientRect().width + gap;
-      const maxOffset = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-      const offset = Math.min(activeIndex * cardWidth, maxOffset);
-      track.style.transform = `translateX(-${offset}px)`;
-
-      dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === activeIndex);
+      dotsWrap.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-dot-index]");
+        if (!dot) return;
+        const idx = Number(dot.getAttribute("data-dot-index"));
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        viewport.scrollTo({ left: (maxScroll * idx) / (dotCount - 1), behavior: "smooth" });
       });
+
+      viewport.addEventListener(
+        "scroll",
+        () => {
+          const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+          const ratio = viewport.scrollLeft / maxScroll;
+          const active = Math.min(dotCount - 1, Math.round(ratio * (dotCount - 1)));
+          dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => {
+            d.classList.toggle("is-active", i === active);
+          });
+        },
+        { passive: true }
+      );
     }
 
+    const scrollStep = () => Math.max(260, viewport.clientWidth * 0.72);
     prevBtn?.addEventListener("click", () => {
-      activeIndex = activeIndex > 0 ? activeIndex - 1 : stars.length - 1;
-      updateCarousel();
+      viewport.scrollBy({ left: -scrollStep(), behavior: "smooth" });
     });
-
     nextBtn?.addEventListener("click", () => {
-      activeIndex = activeIndex < stars.length - 1 ? activeIndex + 1 : 0;
-      updateCarousel();
+      viewport.scrollBy({ left: scrollStep(), behavior: "smooth" });
     });
 
-    dotsWrap.addEventListener("click", (e) => {
-      const dot = e.target.closest("[data-dot-index]");
-      if (!dot) return;
-      activeIndex = Number(dot.getAttribute("data-dot-index"));
-      updateCarousel();
+    // Click any food photo to view larger in Lightbox
+    viewport.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-food-idx]");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-food-idx"));
+      const src = photos[idx];
+      openModal(`
+        <span class="eyebrow">From the Creekyard Kitchen</span>
+        <h2 class="display-serif display-md" style="margin:0.4rem 0 0.9rem;">Plate ${idx + 1} of ${photos.length}</h2>
+        <img src="${escapeHtml(src)}" alt="Creekyard culinary dish ${idx + 1}" style="width:100%;border-radius:12px;border:1.5px solid var(--ink);" />
+      `);
     });
-
-    let touchStartX = 0;
-    track.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      },
-      { passive: true }
-    );
-
-    track.addEventListener(
-      "touchend",
-      (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 40) {
-          activeIndex =
-            diff < 0
-              ? (activeIndex + 1) % stars.length
-              : (activeIndex - 1 + stars.length) % stars.length;
-          updateCarousel();
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("resize", updateCarousel);
   }
 
   function renderPressCards() {
@@ -362,85 +216,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Subpage Modules (Menu Page, Gallery Page, About Pillars, Contact Form)
+     4. Subpage Modules (Gallery Page, About Pillars, Contact Form)
      ------------------------------------------------------------------------ */
-  function initMenuPage() {
-    const grid = document.getElementById("fullMenuGrid");
-    if (!grid || !DATA) return;
-
-    const pillsWrap = document.getElementById("menuCategoryPills");
-    const searchEl = document.getElementById("menuSearch");
-    const jainEl = document.getElementById("jainOnly");
-
-    const categories = ["All", ...new Set(DATA.menuItems.map((m) => m.category))];
-    let activeCategory = "All";
-
-    if (pillsWrap) {
-      pillsWrap.innerHTML = categories
-        .map(
-          (cat) =>
-            `<button type="button" class="filter-pill ${cat === "All" ? "is-active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
-        )
-        .join("");
-
-      pillsWrap.addEventListener("click", (e) => {
-        const pill = e.target.closest("[data-cat]");
-        if (!pill) return;
-        activeCategory = pill.getAttribute("data-cat");
-        pillsWrap.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("is-active"));
-        pill.classList.add("is-active");
-        draw();
-      });
-    }
-
-    function draw() {
-      const q = (searchEl?.value || "").trim().toLowerCase();
-      const jainOnly = Boolean(jainEl?.checked);
-
-      const filtered = DATA.menuItems.filter((item) => {
-        const matchCat = activeCategory === "All" || item.category === activeCategory;
-        const matchJain = !jainOnly || item.jain;
-        const matchQ =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
-        return matchCat && matchJain && matchQ;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;font-size:1.05rem;">No dishes matched your filter. Try clearing the search box.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="menu-star-card" style="flex:unset;">
-            <div class="menu-star-card__img">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
-              <span class="diet-badge">${item.jain ? "Veg · Jain Opt." : "Pure Veg"} · ${escapeHtml(item.badge)}</span>
-            </div>
-            <div class="menu-star-card__body">
-              <span class="menu-star-card__category">${escapeHtml(item.category)}</span>
-              <h3 class="menu-star-card__name">${escapeHtml(item.name)}</h3>
-              <p class="menu-star-card__desc">${escapeHtml(item.description)}</p>
-              <div class="menu-star-card__foot">
-                <span class="price-tag">₹ ${item.price}</span>
-                <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Shortlist</button>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    searchEl?.addEventListener("input", draw);
-    jainEl?.addEventListener("change", draw);
-    draw();
-  }
-
   function initGalleryPage() {
     const grid = document.getElementById("galleryGrid");
     const pillsWrap = document.getElementById("galleryFilterPills");
@@ -451,10 +228,10 @@
 
     if (pillsWrap) {
       pillsWrap.innerHTML = cats
-        .map(
-          (c) =>
-            `<button type="button" class="filter-pill ${c === "All" ? "is-active" : ""}" data-gcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-        )
+        .map((c) => {
+          const count = c === "All" ? DATA.galleryItems.length : DATA.galleryItems.filter((g) => g.category === c).length;
+          return `<button type="button" class="filter-pill ${c === "All" ? "is-active" : ""}" data-gcat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`;
+        })
         .join("");
 
       pillsWrap.addEventListener("click", (e) => {
@@ -521,16 +298,6 @@
     const form = document.getElementById("inquiryForm");
     if (!form) return;
 
-    const notesEl = document.getElementById("inqMessage");
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("from") === "tray" && notesEl) {
-      const tray = loadTray();
-      if (tray.length) {
-        const lines = tray.map((t) => `- ${t.qty}x ${t.name} (₹${t.price * t.qty})`).join("\n");
-        notesEl.value = `Table Dish Shortlist:\n${lines}\n\nPreferred seating (Waterfall Patio / Indoor Booth) & guest count: `;
-      }
-    }
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
@@ -545,9 +312,9 @@
 
       if (feedback) {
         feedback.innerHTML = `
-          <strong>Reservation / Inquiry Logged for ${escapeHtml(name)}</strong><br/>
-          Type: ${escapeHtml(type)} · Requested Date: ${escapeHtml(date)}.<br/>
-          Our hospitality desk will confirm seating availability shortly.
+          <strong>Inquiry Logged for ${escapeHtml(name)}</strong><br/>
+          Seating / Occasion: ${escapeHtml(type)} · Date: ${escapeHtml(date)}.<br/>
+          For instant live table slots, book directly via District or Zomato.
         `;
         feedback.classList.add("is-shown");
       }
@@ -557,7 +324,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Scroll Reveal Observer (Sections + Hand-Drawn SVG Arrows)
+     5. Scroll Reveal Observer (Sections + Hand-Drawn SVG Arrows)
      ------------------------------------------------------------------------ */
   function initScrollReveals() {
     const targets = document.querySelectorAll(".reveal-up, .curved-arrow-wrap");
@@ -593,13 +360,11 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    renderTray();
     initNavigation();
     initModals();
     renderTestimonials();
-    initMenuCarousel();
+    initFoodCarousel();
     renderPressCards();
-    initMenuPage();
     initGalleryPage();
     initAboutPillars();
     initContactForm();

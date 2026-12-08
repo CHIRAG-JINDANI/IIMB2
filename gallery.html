@@ -24,34 +24,34 @@
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">Our Story</a>
-        <a href="menu.html">Menu</a>
+        <a href="index.html#our-story">Our Story</a>
+        <a href="index.html#menu">Menu</a>
         <a href="gallery.html" aria-current="page">Gallery</a>
-        <a href="contact.html">Contact Us</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#contact">Contact Us</a>
       </nav>
       <div class="header-actions">
-        <button type="button" id="trayOpenBtn" class="tray-trigger"><span>Shortlist</span><span class="tray-count" data-tray-count>0</span></button>
-        <button type="button" id="menuOpenBtn" class="menu-toggle"><span>Index</span><span aria-hidden="true">☰</span></button>
+        <button type="button" id="menuOpenBtn" class="menu-toggle"><span>Menu</span><span aria-hidden="true">☰</span></button>
       </div>
     </div>
   </header>
 
   <div id="navDrawer" class="nav-drawer" aria-hidden="true" role="dialog">
     <div class="nav-drawer__top">
-      <div class="brand-logo-link"><img src="assets/images/creekyard-logo.png" alt="Creekyard — a restaurant by the creek" class="brand-logo-img" width="1024" height="342" /></div>
+      <a href="index.html" class="brand-logo-link"><img src="assets/images/creekyard-logo.png" alt="Creekyard — a restaurant by the creek" class="brand-logo-img" width="1024" height="342" /></a>
       <button type="button" id="menuCloseBtn" class="menu-toggle">Close ✕</button>
     </div>
     <div class="nav-drawer__grid">
       <ul class="nav-drawer__links">
         <li><a href="index.html"><span class="num">01</span> Home</a></li>
-        <li><a href="about.html"><span class="num">02</span> Our Story</a></li>
-        <li><a href="menu.html"><span class="num">03</span> Menu</a></li>
+        <li><a href="index.html#our-story"><span class="num">02</span> Our Story</a></li>
+        <li><a href="index.html#menu"><span class="num">03</span> Menu</a></li>
         <li><a href="gallery.html"><span class="num">04</span> Gallery</a></li>
         <li><a href="index.html#testimonials"><span class="num">05</span> Testimonials</a></li>
-        <li><a href="contact.html"><span class="num">06</span> Contact Us</a></li>
+        <li><a href="index.html#contact"><span class="num">06</span> Contact Us</a></li>
       </ul>
       <div style="display:grid;gap:1rem;">
-        <div><span class="eyebrow eyebrow--light">Location</span><p style="margin:0.4rem 0 0;">FP-127, TP-1, Behind Devasay Regaliya, Opp. Anjana Hospital, Sevasi, Vadodara 391101</p></div>
+        <div><span class="eyebrow eyebrow--light">Location</span><p style="margin:0.4rem 0 0;">FP-127, TP-1, Behind Devasay Regaliya, Sevasi, Vadodara 391101</p></div>
         <div><span class="eyebrow eyebrow--light">Hours</span><p style="margin:0.4rem 0 0;">Daily · 12:00 PM – 1:00 AM</p></div>
       </div>
     </div>
@@ -60,9 +60,9 @@
 
   <main>
     <section class="page-hero container">
-      <span class="eyebrow eyebrow--light">Gallery View</span>
-      <h1 class="display-serif display-xl" style="margin-top:0.4rem;">Waterfall courtyards, evening lights &amp; plates from our kitchen.</h1>
-      <p>Browse the outdoor garden huts, indoor booths, signature dishes, and craft beverages. Click any photograph for a closer view.</p>
+      <span class="eyebrow eyebrow--light">Complete Lookbook</span>
+      <h1 class="display-serif display-xl" style="margin-top:0.4rem;">Creek, pavilions, warm lights &amp; plates from our kitchen.</h1>
+      <p>Every curated photograph from Creekyard—browse by space or kitchen frame, and click any image to inspect full size.</p>
     </section>
 
     <section class="container">
@@ -70,7 +70,7 @@
         <div id="galleryFilterPills" class="filter-pills" role="group" aria-label="Gallery categories"></div>
       </div>
       <div id="galleryGrid" class="gallery-grid">
-        <!-- Populated dynamically from assets/js/data.js -->
+        <!-- Populated dynamically with ALL 41 photos from assets/js/data.js -->
       </div>
     </section>
 
@@ -82,14 +82,12 @@
       <img src="assets/images/creekyard-logo.png" alt="Creekyard — a restaurant by the creek" width="1024" height="342" />
     </div>
     <ul class="footer-links">
-      <li><a href="menu.html">Our Menu</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#our-story">Our Story</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
       <li><a href="gallery.html">Gallery View</a></li>
-      <li><a href="about.html">Our Story</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a href="https://www.district.in/dining/vadodara/creekyard-bhayli" target="_blank" rel="noopener noreferrer">District ↗</a></li>
-      <li><a href="https://www.zomato.com/vadodara/creekyard-bhayli" target="_blank" rel="noopener noreferrer">Zomato ↗</a></li>
-      <li><a href="https://www.instagram.com/creekyard.vadodara" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-      <li><a href="https://maps.app.goo.gl/Xda57vkPvFHyQMrd7" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></li>
+      <li><a href="index.html#testimonials">Testimonials</a></li>
+      <li><a href="index.html#contact">Contact Us</a></li>
     </ul>
     <div class="footer-bottom">
       <span>FP-127, TP-1, Behind Devasay Regaliya, Sevasi, Vadodara 391101</span>
@@ -97,19 +95,6 @@
       <span>© 2026 Creekyard Vadodara</span>
     </div>
   </footer>
-
-  <div id="trayBackdrop" class="tray-backdrop"></div>
-  <aside id="trayDrawer" class="tray-drawer" aria-label="Your table dish shortlist">
-    <div class="tray-drawer__head">
-      <strong class="display-serif" style="font-size:1.55rem;">Table Dish Shortlist</strong>
-      <button type="button" id="trayCloseBtn" class="menu-toggle">✕</button>
-    </div>
-    <div id="trayList" class="tray-drawer__list"></div>
-    <div class="tray-drawer__foot">
-      <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Estimated Total</span><span id="traySubtotal" style="font-family:var(--font-mono);">₹ 0</span></div>
-      <button type="button" id="trayInquiryBtn" class="btn btn--solid" style="width:100%;">Attach to Table Reservation →</button>
-    </div>
-  </aside>
 
   <div id="editorialModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-label="Photo lightbox">
     <div class="modal-card">
