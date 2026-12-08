@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Custom Orders — Ganpati Bakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="top-ticker">
+    <div class="ticker-track">
+      <span>Custom Celebration Cakes</span><span>•</span><span>Corporate &amp; Festive Hampers</span><span>•</span><span>48-Hour Notice Recommended</span><span>•</span>
+      <span>Custom Celebration Cakes</span><span>•</span><span>Corporate &amp; Festive Hampers</span><span>•</span><span>48-Hour Notice Recommended</span><span>•</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark">
+        <span class="wordmark__title">Ganpati Bakers</span>
+        <span class="wordmark__sub">Est. 2012 · Small-Batch Bakehouse</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" aria-current="page">Contact Us</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="trayOpenBtn" class="tray-trigger"><span>Tray</span><span class="tray-count" data-tray-count>0</span></button>
+        <button type="button" id="menuOpenBtn" class="menu-toggle"><span>Index</span><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="navDrawer" class="nav-drawer" aria-hidden="true" role="dialog">
+    <div class="nav-drawer__top">
+      <div class="wordmark"><span class="wordmark__title">Ganpati Bakers</span><span class="wordmark__sub">Neighbourhood Oven &amp; Patisserie</span></div>
+      <button type="button" id="menuCloseBtn" class="menu-toggle">Close ✕</button>
+    </div>
+    <div class="nav-drawer__grid">
+      <ul class="nav-drawer__links">
+        <li><a href="index.html"><span class="num">01</span> Home</a></li>
+        <li><a href="about.html"><span class="num">02</span> Our Story</a></li>
+        <li><a href="menu.html"><span class="num">03</span> Menu</a></li>
+        <li><a href="gallery.html"><span class="num">04</span> Gallery</a></li>
+        <li><a href="index.html#testimonials"><span class="num">05</span> Testimonials</a></li>
+        <li><a href="contact.html"><span class="num">06</span> Contact Us</a></li>
+      </ul>
+      <div style="display:grid;gap:1rem;">
+        <div><span class="eyebrow eyebrow--light">Location</span><p style="margin:0.4rem 0 0;">14 Chapel Road, Bandra West, Mumbai 400050</p></div>
+        <div><span class="eyebrow eyebrow--light">Hours</span><p style="margin:0.4rem 0 0;">Tue – Sun · 7:30 AM – 9:30 PM</p></div>
+      </div>
+    </div>
+    <div class="nav-drawer__meta"><span>+91 22 2640 0198</span><span>hello@ganpatibakers.example</span></div>
+  </div>
+
+  <main>
+    <section class="page-hero container">
+      <span class="eyebrow eyebrow--light">Visit &amp; Custom Inquiries</span>
+      <h1 class="display-serif display-xl" style="margin-top:0.4rem;">Write to our bakehouse counter.</h1>
+      <p>Pre-order morning loaves, request a bespoke eggless celebration cake, or drop by Chapel Road for chai and warm pastries.</p>
+    </section>
+
+    <section class="container contact-grid">
+      <aside class="contact-info-card">
+        <span class="eyebrow eyebrow--light">Location &amp; Hours</span>
+        <h2>Ganpati Bakers</h2>
+        <p style="margin:0 0 1.2rem;">
+          14 Chapel Road, Near St. Stephen Steps,<br />
+          Bandra West, Mumbai 400050
+        </p>
+        <p style="margin:0 0 1.2rem;">
+          <strong>Oven Hours:</strong><br />
+          Tuesday – Sunday · 7:30 AM – 9:30 PM<br />
+          Closed Mondays
+        </p>
+        <p style="margin:0 0 1.4rem;">
+          <strong>Counter Desk:</strong> +91 22 2640 0198<br />
+          <strong>Email:</strong> hello@ganpatibakers.example
+        </p>
+        <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Instagram ↗</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Facebook ↗</a>
+        </div>
+      </aside>
+
+      <div class="contact-form-card">
+        <h2 class="display-serif display-md" style="margin:0 0 1.15rem;">Custom Cake &amp; Tray Inquiry</h2>
+        <form id="inquiryForm" class="form-grid" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="inqName">Full Name *</label>
+              <input type="text" id="inqName" required placeholder="e.g. Ananya Sharma" />
+            </div>
+            <div class="field">
+              <label for="inqPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="inqPhone" required placeholder="+91 98XXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="inqEmail">Email Address *</label>
+              <input type="email" id="inqEmail" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="inqDate">Preferred Pickup Date</label>
+              <input type="date" id="inqDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inqType">Inquiry Type</label>
+            <select id="inqType">
+              <option value="Custom Celebration Cake">Custom Celebration Cake (Eggless / Classic)</option>
+              <option value="Daily Tray Pre-Order">Daily Tray Pre-Order</option>
+              <option value="Festive / Corporate Hamper">Festive / Corporate Gift Hamper</option>
+              <option value="General Feedback / Visit">General Feedback / Table Inquiry</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inqMessage">Order Details / Flavour Notes *</label>
+            <textarea id="inqMessage" rows="5" required placeholder="Tell us about weight (e.g. 1 kg), eggless preference, message on cake, or items from your tray..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--solid" style="justify-self:start;">Submit Inquiry →</button>
+        </form>
+        <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider editorial-divider--thick" />
+  </main>
+
+  <footer class="site-footer container">
+    <h2 class="footer-wordmark">Ganpati Bakers</h2>
+    <ul class="footer-links">
+      <li><a href="menu.html">Our Menu</a></li>
+      <li><a href="gallery.html">Gallery View</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="footer-bottom">
+      <span>14 Chapel Road, Bandra West, Mumbai 400050</span>
+      <span>Tue – Sun · 7:30 AM – 9:30 PM</span>
+      <span>© 2026 Ganpati Bakers</span>
+    </div>
+  </footer>
+
+  <div id="trayBackdrop" class="tray-backdrop"></div>
+  <aside id="trayDrawer" class="tray-drawer" aria-label="Your bakehouse tray">
+    <div class="tray-drawer__head">
+      <strong class="display-serif" style="font-size:1.55rem;">Your Bakehouse Tray</strong>
+      <button type="button" id="trayCloseBtn" class="menu-toggle">✕</button>
+    </div>
+    <div id="trayList" class="tray-drawer__list"></div>
+    <div class="tray-drawer__foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Estimated Total</span><span id="traySubtotal" style="font-family:var(--font-mono);">₹ 0</span></div>
+      <button type="button" id="trayInquiryBtn" class="btn btn--solid" style="width:100%;">Proceed to Order Inquiry →</button>
+    </div>
+  </aside>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

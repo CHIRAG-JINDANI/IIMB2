@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Artisan laminated croissants and sourdough illustration">
+  <defs>
+    <radialGradient id="board" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#6B3C20"/>
+      <stop offset="100%" stop-color="#27140B"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#board)"/>
+  <!-- Rustic Ceramic Plate -->
+  <circle cx="450" cy="430" r="275" fill="#F3E9D8" stroke="#C5A888" stroke-width="8"/>
+  <circle cx="450" cy="430" r="230" fill="#EFE2CE"/>
+  <!-- Croissant Crescent Layers -->
+  <path d="M265 445 C295 315 445 275 565 340 C635 378 650 455 615 495 C565 540 505 495 455 485 C385 470 305 510 265 445 Z" fill="#C97B2C" stroke="#7A4112" stroke-width="4"/>
+  <path d="M335 452 C360 355 460 330 535 375" fill="none" stroke="#E9AF5D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M395 465 C418 395 478 380 520 408" fill="none" stroke="#F4CB82" stroke-width="8" stroke-linecap="round"/>
+  <!-- Sourdough Crumb Loaf Silhouette -->
+  <ellipse cx="520" cy="560" rx="130" ry="72" fill="#A65D22" stroke="#5A2D0C" stroke-width="4"/>
+  <path d="M445 545 Q520 505 595 545" fill="none" stroke="#F3D6A4" stroke-width="6" stroke-linecap="round"/>
+  <text x="450" y="810" text-anchor="middle" fill="#EEF2A6" fill-opacity="0.64" font-family="Georgia, serif" font-size="22" letter-spacing="4">CROISSANTS &amp; BREAD PHOTO SLOT</text>
+</svg>

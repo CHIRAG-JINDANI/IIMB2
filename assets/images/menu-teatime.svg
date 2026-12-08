@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Chai-time khari, cookies and tea cake spread illustration">
+  <rect width="1200" height="900" fill="#7D4520"/>
+  <!-- Parchment Runner -->
+  <rect x="130" y="130" width="940" height="600" rx="18" fill="#F2E6D2" fill-opacity="0.92"/>
+  <!-- Tea Cake Loaf -->
+  <rect x="240" y="250" width="320" height="175" rx="22" fill="#C97E34" stroke="#7A4414" stroke-width="4"/>
+  <line x1="330" y1="250" x2="330" y2="425" stroke="#8C4F1E" stroke-width="3"/>
+  <line x1="415" y1="250" x2="415" y2="425" stroke="#8C4F1E" stroke-width="3"/>
+  <!-- Pistachio & Saffron Specks -->
+  <g fill="#557042">
+    <circle cx="290" cy="310" r="6"/><circle cx="370" cy="295" r="7"/><circle cx="470" cy="325" r="6"/><circle cx="515" cy="285" r="5"/>
+  </g>
+  <!-- Ceramic Chai Cups -->
+  <circle cx="805" cy="330" r="105" fill="#FFFFFF" stroke="#14100D" stroke-width="3"/>
+  <circle cx="805" cy="330" r="72" fill="#B56C38"/>
+  <circle cx="775" cy="565" r="88" fill="#FFFFFF" stroke="#14100D" stroke-width="3"/>
+  <circle cx="775" cy="565" r="60" fill="#B56C38"/>
+  <!-- Flaky Khari & Cookies -->
+  <rect x="255" y="495" width="130" height="72" rx="10" fill="#DDA04E" stroke="#8C4F1E" stroke-width="3"/>
+  <rect x="425" y="515" width="130" height="72" rx="10" fill="#D48E3D" stroke="#8C4F1E" stroke-width="3"/>
+  <text x="600" y="820" text-anchor="middle" fill="#EEF2A6" fill-opacity="0.7" font-family="Georgia, serif" font-size="22" letter-spacing="4">TEA-TIME SPREAD PHOTO SLOT</text>
+</svg>

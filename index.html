@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganpati Bakers — Small-Batch Bakehouse &amp; Neighbourhood Patisserie</title>
+  <meta name="description" content="Ganpati Bakers is a neighbourhood bakehouse crafting 36-hour sourdough, cardamom croissants, tea cakes, and eggless celebration tortes daily." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Running Editorial Ticker -->
+  <div class="top-ticker" aria-label="Daily bakery highlights">
+    <div class="ticker-track">
+      <span>Baked fresh from 7:30 AM</span>
+      <span>•</span>
+      <span>36-Hour Wild Sourdough</span>
+      <span>•</span>
+      <span>Eggless Celebration Cakes Available</span>
+      <span>•</span>
+      <span>14 Chapel Road, Bandra West</span>
+      <span>•</span>
+      <span>Baked fresh from 7:30 AM</span>
+      <span>•</span>
+      <span>36-Hour Wild Sourdough</span>
+      <span>•</span>
+      <span>Eggless Celebration Cakes Available</span>
+      <span>•</span>
+      <span>14 Chapel Road, Bandra West</span>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark" aria-label="Ganpati Bakers Home">
+        <span class="wordmark__title">Ganpati Bakers</span>
+        <span class="wordmark__sub">Est. 2012 · Small-Batch Bakehouse</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="trayOpenBtn" class="tray-trigger" aria-label="Open bakehouse tray">
+          <span>Tray</span>
+          <span class="tray-count" data-tray-count>0</span>
+        </button>
+        <button type="button" id="menuOpenBtn" class="menu-toggle" aria-label="Open full navigation">
+          <span>Index</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Navigation Drawer (Echoing Figma Screen 1 Links & Structure) -->
+  <div id="navDrawer" class="nav-drawer" aria-hidden="true" role="dialog" aria-label="Site navigation">
+    <div class="nav-drawer__top">
+      <div class="wordmark">
+        <span class="wordmark__title">Ganpati Bakers</span>
+        <span class="wordmark__sub">Neighbourhood Oven &amp; Patisserie</span>
+      </div>
+      <button type="button" id="menuCloseBtn" class="menu-toggle" aria-label="Close navigation">Close ✕</button>
+    </div>
+
+    <div class="nav-drawer__grid">
+      <ul class="nav-drawer__links">
+        <li><a href="index.html"><span class="num">01</span> Home</a></li>
+        <li><a href="about.html"><span class="num">02</span> Our Story</a></li>
+        <li><a href="menu.html"><span class="num">03</span> Menu</a></li>
+        <li><a href="gallery.html"><span class="num">04</span> Gallery</a></li>
+        <li><a href="#testimonials"><span class="num">05</span> Testimonials</a></li>
+        <li><a href="contact.html"><span class="num">06</span> Contact Us</a></li>
+      </ul>
+
+      <div style="display:grid;gap:1.1rem;">
+        <div>
+          <span class="eyebrow eyebrow--light">Location</span>
+          <p style="margin:0.4rem 0 0;">14 Chapel Road, Near St. Stephen Steps,<br />Bandra West, Mumbai 400050</p>
+        </div>
+        <div>
+          <span class="eyebrow eyebrow--light">Oven Hours</span>
+          <p style="margin:0.4rem 0 0;">Tue – Sun · 7:30 AM – 9:30 PM<br />Closed Mondays for dough starter prep</p>
+        </div>
+        <div style="display:flex;gap:1.25rem;font-weight:600;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Instagram ↗</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Facebook ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-drawer__meta">
+      <span>+91 22 2640 0198</span>
+      <span>hello@ganpatibakers.example</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-frame">
+        <div class="hero-visual">
+          <div class="hero-vertical-bar" aria-hidden="true"></div>
+          <img src="assets/images/hero-interior.svg" alt="Warm sunlit pastry counter and timber tables at Ganpati Bakers" />
+          <div class="hero-visual__overlay">
+            <span class="hero-tag-badge">NEXT HOT TRAY · 4:00 PM CHAI LOAF</span>
+            <div class="hero-visual__caption">Ganpati Bakers<br />Chapel Road</div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow--light">Heritage Bakehouse · Bandra West</span>
+          <h1 class="hero-copy__title">
+            Warm ovens, <em>honest crumb</em>, and slow mornings.
+          </h1>
+          <p class="hero-copy__lead">
+            Since 2012, our stone-deck ovens have turned cultured butter, wild-fermented wheat, and familiar pantry spices into breads, laminated pastries, and celebration cakes worth gathering for.
+          </p>
+
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn--solid">Explore the Menu</a>
+            <a href="contact.html" class="btn btn--outline">Custom Cake Inquiry</a>
+          </div>
+
+          <div class="hero-batch-strip">
+            <div>
+              <span class="batch-stat__time">07:30 AM</span>
+              <span class="batch-stat__name">Cardamom Croissants</span>
+            </div>
+            <div>
+              <span class="batch-stat__time">11:00 AM</span>
+              <span class="batch-stat__name">Country Sourdough</span>
+            </div>
+            <div>
+              <span class="batch-stat__time">04:00 PM</span>
+              <span class="batch-stat__name">Chai-Time Tea Loaves</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 2. AMBIANCE & HERITAGE EDITORIAL BLOCK (With Curved White Arrow) -->
+    <section class="story-section">
+      <div class="container">
+        <div class="story-intro reveal-up">
+          <span class="eyebrow eyebrow--light">Heritage of special moments</span>
+          <div class="curved-arrow-wrap">
+            <h2 class="display-serif display-xl" style="margin-top:0.35rem;">
+              ovens, that speak warmth.
+            </h2>
+            <!-- Hand-drawn curved white arrow motif from prototype -->
+            <svg class="curved-arrow-svg" viewBox="0 0 180 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 10 C42 48, 108 50, 166 20 M166 20 L146 14 M166 20 L154 36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="story-split reveal-up">
+          <div class="story-split__media">
+            <img src="assets/images/story-chandeliers.svg" alt="Cane chairs and warm pendant chandeliers at Ganpati Bakers" loading="lazy" />
+          </div>
+          <div class="story-split__body">
+            <span class="eyebrow eyebrow--light">Morning &amp; Evening Rituals</span>
+            <h3>Baking at Ganpati Bakers, a timeless neighbourhood ritual</h3>
+            <p>
+              Every corner of the bakehouse was shaped to slow the clock down—cane-backed chairs by the louvered shutters, brass lamps glowing softly over morning coffee, and the steady rhythm of trays sliding off stone decks.
+            </p>
+            <a href="about.html" class="link-arrow">Read our bakehouse story →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 3. INTERIOR STORY BLOCKS (Warm Lights + Each Frame a Story) -->
+    <section class="story-section">
+      <div class="container narrative-stack">
+        <div class="story-split story-split--reverse reveal-up">
+          <div class="story-split__media">
+            <img src="assets/images/menu-teatime.svg" alt="Chai-time khari, tea loaves, and spiced cookies spread" loading="lazy" />
+          </div>
+          <div class="story-split__body">
+            <h3>Warm Lights, Warmer Crumb</h3>
+            <p>
+              Experience the glow of our afternoon tea counter—where flaky jeera puffs, saffron-pistachio loaves, and warm maska buns come out right as the four o'clock rush begins.
+            </p>
+          </div>
+        </div>
+
+        <hr class="editorial-divider" />
+
+        <div class="story-split reveal-up">
+          <div class="story-split__media">
+            <img src="assets/images/story-gallery-wall.svg" alt="Framed archival photographs on the textured wall" loading="lazy" />
+          </div>
+          <div class="story-split__body">
+            <h3>Each Frame, a story. Each loaf, a memory.</h3>
+            <p>
+              Our walls carry snapshots of birthday cakes cut on wooden verandas, local flour millers, and regulars who turned a corner bakery into a second living room.
+            </p>
+            <div class="story-cta-row">
+              <a href="about.html" class="btn btn--outline">Learn More</a>
+              <a href="gallery.html" class="link-arrow">Explore Gallery &gt;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 4. STAGGERED DEEP-BURGUNDY TESTIMONIALS ("A shared experience.") -->
+    <section id="testimonials" class="testimonials-section">
+      <div class="container">
+        <div class="section-header-left reveal-up">
+          <h2 class="display-serif display-lg">A shared experience.</h2>
+          <p>A glimpse into the mornings, celebrations, and conversations inside Ganpati Bakers.</p>
+        </div>
+
+        <div id="testimonialGrid" class="testimonial-grid">
+          <!-- Populated dynamically from assets/js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 5. CULINARY NARRATIVE CHAPTER ("Experience / Step Into a World of Stories") -->
+    <section class="narrative-chapter">
+      <div class="container">
+        <div class="narrative-chapter__lead reveal-up">
+          <div>
+            <span class="eyebrow eyebrow--light">Experience</span>
+            <div class="curved-arrow-wrap">
+              <h2 class="display-serif display-lg" style="margin-top:0.3rem;">
+                Step Into a World of Stories
+              </h2>
+              <svg class="curved-arrow-svg" viewBox="0 0 180 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 12 C58 46, 118 44, 168 16 M168 16 L149 11 M168 16 L157 32" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <p style="margin:0;max-width:50ch;">
+            Our recipes honour patience over shortcuts—stone-milled heritage grains, slow 36-hour cold fermentation, single-origin Indian cacao, and unhurried pastry lamination.
+          </p>
+        </div>
+
+        <div class="narrative-stack">
+          <div class="story-split reveal-up">
+            <div class="story-split__media">
+              <img src="assets/images/menu-croissants.svg" alt="Laminated cardamom croissants and sourdough loaf" loading="lazy" />
+            </div>
+            <div class="story-split__body">
+              <h3>Bake Amidst Heritage &amp; Craft</h3>
+              <p>Savour laminated viennoiserie and naturally leavened loaves inspired by time-tested bakery techniques and local aromatics.</p>
+            </div>
+          </div>
+
+          <hr class="editorial-divider" />
+
+          <div class="story-split story-split--reverse reveal-up">
+            <div class="story-split__media">
+              <img src="assets/images/menu-cake.svg" alt="Dark chocolate and caramelized fig celebration cake" loading="lazy" />
+            </div>
+            <div class="story-split__body">
+              <h3>Celebrations Crafted Without Shortcuts</h3>
+              <p>From 100% eggless dark cacao tortes to saffron-rose tres leches, every centrepiece is frosted to order for your table.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 6. HORIZONTAL MENU CAROUSEL ("OUR CURATED MENU STARS") -->
+    <section class="menu-stars-section">
+      <div class="container">
+        <div class="menu-stars-head">
+          <div>
+            <h2 class="menu-stars-title">OUR CURATED MENU STARS</h2>
+            <p style="margin:0.4rem 0 0;">Swipe or browse today's signature bakes—add items directly to your inquiry tray.</p>
+          </div>
+          <a href="menu.html" class="link-arrow">View Full Menu (8+ Bakes) →</a>
+        </div>
+
+        <div class="carousel-viewport">
+          <div id="menuCarouselTrack" class="carousel-track">
+            <!-- Populated dynamically from assets/js/data.js -->
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Carousel pagination"></div>
+          <div class="carousel-arrows">
+            <button type="button" id="carouselPrev" class="circle-arrow-btn" aria-label="Previous bake">←</button>
+            <button type="button" id="carouselNext" class="circle-arrow-btn" aria-label="Next bake">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 7. PRESS / FEATURED IN ("the talk of the town.") -->
+    <section class="press-section">
+      <div class="container">
+        <div class="press-header reveal-up">
+          <h2 class="display-serif display-lg underline-dot">the talk of the town</h2>
+          <p class="press-quote">“a neighbourhood gem”</p>
+          <span class="eyebrow">Featured In</span>
+        </div>
+
+        <div id="pressGrid" class="press-grid">
+          <!-- Populated dynamically from assets/js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="editorial-divider" />
+
+    <!-- 8. FINAL CTA SECTION -->
+    <section class="container final-cta reveal-up">
+      <div>
+        <span class="eyebrow eyebrow--light">Visit or Pre-Order</span>
+        <h2 class="display-serif display-lg" style="margin:0.5rem 0 0.85rem;">
+          Experience the Warmth of Ganpati Bakers
+        </h2>
+        <p style="margin:0 0 1.5rem;max-width:46ch;">
+          Drop by our Chapel Road counter for warm morning loaves, or send us your celebration cake &amp; festive hamper details online.
+        </p>
+        <div class="story-cta-row">
+          <a href="contact.html" class="btn btn--solid">Explore &amp; Order</a>
+          <a href="gallery.html" class="link-arrow">See Gallery View →</a>
+        </div>
+      </div>
+      <div class="final-cta__media">
+        <img src="assets/images/story-gallery-wall.svg" alt="Warm dining room wall at Ganpati Bakers" loading="lazy" />
+      </div>
+    </section>
+
+    <hr class="editorial-divider editorial-divider--thick" />
+  </main>
+
+  <!-- 9. EDITORIAL FOOTER -->
+  <footer class="site-footer container">
+    <h2 class="footer-wordmark">Ganpati Bakers</h2>
+    <ul class="footer-links">
+      <li><a href="menu.html">Our Menu</a></li>
+      <li><a href="gallery.html">Gallery View</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="footer-bottom">
+      <span>14 Chapel Road, Bandra West, Mumbai 400050</span>
+      <span>Tue – Sun · 7:30 AM – 9:30 PM</span>
+      <span>© 2026 Ganpati Bakers</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Bakehouse Tray Drawer -->
+  <div id="trayBackdrop" class="tray-backdrop"></div>
+  <aside id="trayDrawer" class="tray-drawer" aria-label="Your bakehouse tray">
+    <div class="tray-drawer__head">
+      <strong class="display-serif" style="font-size:1.55rem;">Your Bakehouse Tray</strong>
+      <button type="button" id="trayCloseBtn" class="menu-toggle" aria-label="Close tray">✕</button>
+    </div>
+    <div id="trayList" class="tray-drawer__list"></div>
+    <div class="tray-drawer__foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span>Estimated Total</span>
+        <span id="traySubtotal" style="font-family:var(--font-mono);">₹ 0</span>
+      </div>
+      <button type="button" id="trayInquiryBtn" class="btn btn--solid" style="width:100%;">
+        Proceed to Order Inquiry →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Editorial Press / Lightbox Modal -->
+  <div id="editorialModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-label="Article details">
+    <div class="modal-card">
+      <button type="button" id="modalCloseBtn" class="menu-toggle" style="float:right;" aria-label="Close modal">Close ✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
