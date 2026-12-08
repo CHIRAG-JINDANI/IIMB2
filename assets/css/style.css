@@ -102,19 +102,19 @@ body::before {
 
 .bg-ribbon-path {
   fill: none;
-  stroke: var(--butter-yellow);
-  stroke-width: 1.45;
+  stroke: var(--bg-burgundy);
+  stroke-width: 2.8;
   stroke-linecap: round;
-  opacity: 0.24;
+  opacity: 0.52;
   will-change: stroke-dashoffset;
 }
 
 .bg-ribbon-path--echo {
   fill: none;
-  stroke: var(--bg-burgundy);
-  stroke-width: 1.1;
+  stroke: var(--bg-burgundy-dark);
+  stroke-width: 1.65;
   stroke-linecap: round;
-  opacity: 0.16;
+  opacity: 0.34;
   will-change: stroke-dashoffset;
 }
 
@@ -794,7 +794,7 @@ section[id] {
   content: "";
   position: absolute;
   inset: 1.15rem var(--gutter);
-  border: 1px solid rgba(238, 242, 166, 0.14);
+  border: 1px solid rgba(238, 242, 166, 0.28);
   border-radius: 22px;
   pointer-events: none;
   z-index: 0;
@@ -807,7 +807,7 @@ section[id] {
   width: clamp(320px, 42vw, 560px);
   height: auto;
   color: var(--butter-yellow);
-  opacity: 0.08;
+  opacity: 0.22;
   pointer-events: none;
   z-index: 0;
 }
@@ -901,11 +901,16 @@ section[id] {
 
 .hero-copy__title {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 5.2vw, 4.45rem);
+  font-size: clamp(1.9rem, 3.65vw, 3.35rem);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   margin: 0;
+}
+
+.hero-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-copy__title em {
@@ -1180,8 +1185,8 @@ section[id] {
   content: "";
   position: absolute;
   inset: 1.4rem var(--gutter);
-  border-top: 1px solid rgba(238, 242, 166, 0.18);
-  border-bottom: 1px solid rgba(238, 242, 166, 0.14);
+  border-top: 1px solid rgba(238, 242, 166, 0.28);
+  border-bottom: 1px solid rgba(238, 242, 166, 0.24);
   pointer-events: none;
   z-index: 0;
 }
@@ -1198,7 +1203,7 @@ section[id] {
   width: clamp(280px, 34vw, 440px);
   height: auto;
   color: var(--butter-yellow);
-  opacity: 0.08;
+  opacity: 0.22;
   pointer-events: none;
   z-index: 0;
 }
