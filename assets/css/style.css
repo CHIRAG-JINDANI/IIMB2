@@ -18,6 +18,7 @@
   --ink: #14100d;
   --ink-soft: #3a302a;
   --butter-yellow: #eef2a6;
+  --warm-gold: #e6c67c;
   --sage: #4a5a44;
   --creek-teal: #089ab6;
 
@@ -59,6 +60,10 @@ html {
 body {
   margin: 0;
   background-color: var(--bg-ochre);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 14% 8%, rgba(238, 242, 166, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 36%, rgba(75, 29, 44, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 60% at 22% 78%, rgba(75, 29, 44, 0.16) 0%, transparent 64%);
   color: var(--ink);
   font-family: var(--font-editorial);
   font-size: 16.5px;
@@ -67,15 +72,57 @@ body {
   position: relative;
 }
 
-/* Subtle tactile paper-grain texture across the canvas */
+/* Tactile fine paper/linen surface texture */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll-Driven Background SVG Ribbon Layer */
+.bg-ribbon-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-ribbon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bg-ribbon-path {
+  fill: none;
+  stroke: var(--butter-yellow);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  opacity: 0.24;
+  will-change: stroke-dashoffset;
+}
+
+.bg-ribbon-path--echo {
+  fill: none;
+  stroke: var(--bg-burgundy);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.16;
+  will-change: stroke-dashoffset;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 img {
@@ -215,6 +262,14 @@ button {
   border: 0;
   margin: 0;
   transform-origin: left center;
+  transform: scaleX(0.92);
+  opacity: 0.65;
+  transition: transform 0.9s var(--ease-editorial), opacity 0.9s var(--ease-editorial);
+}
+
+.editorial-divider.is-visible {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .editorial-divider--thick {
@@ -235,11 +290,14 @@ button {
   padding: 0.78rem 1.55rem;
   border-radius: 4px;
   border: 1.5px solid var(--ink);
-  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.35s var(--ease-editorial), color 0.3s ease, border-color 0.35s ease, box-shadow 0.35s var(--ease-editorial);
 }
 
 .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 16, 13, 0.18);
 }
 
 .btn--solid {
@@ -283,60 +341,43 @@ button {
   font-weight: 600;
   font-size: 0.98rem;
   padding: 0.4rem 0.2rem;
-  border-bottom: 1.5px solid transparent;
-  transition: gap 0.25s var(--ease-editorial), border-color 0.25s ease;
+  position: relative;
+  transition: gap 0.35s var(--ease-editorial), color 0.25s ease;
+}
+
+.link-arrow::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  bottom: 0.22rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-editorial);
 }
 
 .link-arrow:hover {
   gap: 0.72rem;
-  border-bottom-color: currentColor;
+}
+
+.link-arrow:hover::after {
+  transform: scaleX(1);
 }
 
 /* ==========================================================================
-   Top Ticker + Sticky Editorial Header + Full-Screen Menu Drawer
+   Sticky Editorial Header + Full-Screen Menu Drawer
    ========================================================================== */
-.top-ticker {
-  background: var(--ink);
-  color: var(--butter-yellow);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  gap: 2.5rem;
-  padding: 0.48rem 0;
-  animation: ticker-scroll 28s linear infinite;
-}
-
-.top-ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 .site-header {
   position: sticky;
   top: 0;
   z-index: 120;
-  background: rgba(164, 96, 40, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(164, 96, 40, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule-light);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .site-header.is-scrolled {
@@ -472,6 +513,7 @@ button {
 }
 
 .food-photo-card {
+  position: relative;
   flex: 0 0 76%;
   scroll-snap-align: start;
   border-radius: var(--radius-photo);
@@ -480,6 +522,13 @@ button {
   background: var(--bg-burgundy-dark);
   aspect-ratio: 4 / 5;
   cursor: pointer;
+  transition: transform 0.42s var(--ease-editorial), border-color 0.42s ease, box-shadow 0.42s var(--ease-editorial);
+}
+
+.food-photo-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--warm-gold);
+  box-shadow: 0 18px 36px rgba(20, 16, 13, 0.28);
 }
 
 @media (min-width: 600px) {
@@ -499,6 +548,11 @@ button {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.food-photo-card:hover img {
+  transform: scale(1.03);
 }
 
 .carousel-count-note {
@@ -724,14 +778,43 @@ section[id] {
 }
 
 /* ==========================================================================
-   Hero Section (Moody Image + Vertical Cream Bar + Editorial Display)
+   Hero Section (Moody Image + Editorial Depth + Ambient Glow)
    ========================================================================== */
 .hero {
-  padding-block: clamp(1.5rem, 4vw, 3.2rem) clamp(2.5rem, 5vw, 4.5rem);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.8rem, 4.5vw, 3.6rem) clamp(2.8rem, 5.5vw, 4.8rem);
+  background:
+    radial-gradient(ellipse 56% 68% at 76% 42%, rgba(238, 242, 166, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 64% at 24% 62%, rgba(75, 29, 44, 0.24) 0%, transparent 70%),
+    radial-gradient(circle at 46% 24%, rgba(8, 154, 182, 0.08) 0%, transparent 55%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 1.15rem var(--gutter);
+  border: 1px solid rgba(238, 242, 166, 0.14);
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-watermark {
+  position: absolute;
+  right: -4%;
+  top: -8%;
+  width: clamp(320px, 42vw, 560px);
+  height: auto;
+  color: var(--butter-yellow);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero-frame {
   position: relative;
+  z-index: 2;
   display: grid;
   gap: 2rem;
   align-items: stretch;
@@ -758,12 +841,12 @@ section[id] {
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
-  transform: scale(1.03);
-  transition: transform 1.2s var(--ease-editorial);
+  transform: scale(1.01);
+  transition: transform 0.7s var(--ease-editorial);
 }
 
 .hero-visual:hover img {
-  transform: scale(1.07);
+  transform: scale(1.03);
 }
 
 /* Vertical cream bar overlay echoing the prototype hero bar */
@@ -911,11 +994,11 @@ section[id] {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: transform 0.85s var(--ease-editorial);
+  transition: transform 0.7s var(--ease-editorial);
 }
 
 .story-split__media:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .story-split__body h3 {
@@ -972,15 +1055,41 @@ section[id] {
 }
 
 .testimonial-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-burgundy);
   color: var(--bg-cream);
+  border: 1px solid rgba(238, 242, 166, 0.16);
   border-radius: var(--radius-card);
   padding: 1.25rem;
   display: grid;
   grid-template-columns: 118px 1fr;
+  align-items: start;
   gap: 1.15rem;
   box-shadow: 0 20px 44px rgba(20, 16, 13, 0.25);
-  transition: transform 0.35s var(--ease-editorial);
+  transition: transform 0.42s var(--ease-editorial), border-color 0.42s ease, box-shadow 0.42s var(--ease-editorial);
+}
+
+.testimonial-card::after,
+.press-card::after,
+.food-photo-card::after,
+.gallery-tile::after,
+.schedule-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 242, 166, 0.14), transparent 62%);
+  transition: opacity 0.45s var(--ease-editorial);
+}
+
+.testimonial-card:hover::after,
+.press-card:hover::after,
+.food-photo-card:hover::after,
+.gallery-tile:hover::after,
+.schedule-card:hover::after {
+  opacity: 1;
 }
 
 @media (max-width: 460px) {
@@ -990,12 +1099,16 @@ section[id] {
 }
 
 .testimonial-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
+  border-color: rgba(230, 198, 124, 0.68);
+  box-shadow: 0 24px 52px rgba(20, 16, 13, 0.34);
 }
 
 .testimonial-card__left {
   display: flex;
   flex-direction: column;
+  align-self: flex-start;
+  height: fit-content;
   border-radius: 10px;
   overflow: hidden;
   background: var(--bg-mauve);
@@ -1055,7 +1168,39 @@ section[id] {
    Culinary Narrative Strip ("Experience / Step Into a World of Stories")
    ========================================================================== */
 .narrative-chapter {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background:
+    radial-gradient(ellipse 65% 42% at 22% 18%, rgba(75, 29, 44, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 58% 45% at 84% 72%, rgba(238, 242, 166, 0.14) 0%, transparent 70%);
+}
+
+.narrative-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem var(--gutter);
+  border-top: 1px solid rgba(238, 242, 166, 0.18);
+  border-bottom: 1px solid rgba(238, 242, 166, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.narrative-chapter > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.culinary-watermark {
+  position: absolute;
+  left: -3%;
+  bottom: 4%;
+  width: clamp(280px, 34vw, 440px);
+  height: auto;
+  color: var(--butter-yellow);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .narrative-chapter__lead {
@@ -1323,17 +1468,20 @@ section[id] {
 }
 
 .press-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-white);
   border: 1.5px solid var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease;
+  transition: transform 0.42s var(--ease-editorial), border-color 0.42s ease, box-shadow 0.42s var(--ease-editorial);
 }
 
 .press-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 6px 6px 0 var(--ink);
+  transform: translateY(-3px);
+  border-color: var(--bg-ochre-deep);
+  box-shadow: 0 18px 34px rgba(20, 16, 13, 0.18), 5px 5px 0 var(--ink);
 }
 
 .press-card__body {
@@ -1389,6 +1537,11 @@ section[id] {
   object-fit: cover;
   object-position: center 50%;
   border-top: 1.5px solid var(--ink);
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.press-card:hover .press-card__img {
+  transform: scale(1.03);
 }
 
 /* ==========================================================================
@@ -1411,6 +1564,17 @@ section[id] {
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: 0 20px 50px rgba(20, 16, 13, 0.25);
+}
+
+.final-cta__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.final-cta__media:hover img {
+  transform: scale(1.03);
 }
 
 /* Contact / Visit Section on Homepage */
@@ -1474,8 +1638,31 @@ section[id] {
   }
 }
 
+.footer-links a {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--butter-yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
 .footer-links a:hover {
   color: var(--butter-yellow);
+}
+
+.footer-links a:hover::after {
+  transform: scaleX(1);
 }
 
 .footer-bottom {
@@ -1573,22 +1760,30 @@ section[id] {
 }
 
 .gallery-tile {
+  position: relative;
   background: var(--bg-cream);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-photo);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s var(--ease-editorial);
+  transition: transform 0.42s var(--ease-editorial), border-color 0.42s ease, box-shadow 0.42s var(--ease-editorial);
 }
 
 .gallery-tile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
+  border-color: var(--warm-gold);
+  box-shadow: 0 18px 34px rgba(20, 16, 13, 0.22);
 }
 
 .gallery-tile img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.03);
 }
 
 .gallery-tile figcaption {
@@ -1609,10 +1804,19 @@ section[id] {
 }
 
 .schedule-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-cream);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-photo);
   padding: 1.4rem;
+  transition: transform 0.42s var(--ease-editorial), border-color 0.42s ease, box-shadow 0.42s var(--ease-editorial);
+}
+
+.schedule-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bg-ochre-deep);
+  box-shadow: 0 16px 30px rgba(20, 16, 13, 0.16);
 }
 
 .schedule-card__time {
@@ -1857,8 +2061,8 @@ section[id] {
 /* Scroll Reveal Animations */
 .reveal-up {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
 }
 
 .reveal-up.is-visible {
@@ -1867,12 +2071,14 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
   .reveal-up {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .editorial-divider {
+    transform: scaleX(1);
+    opacity: 1;
     transition: none;
   }
 }

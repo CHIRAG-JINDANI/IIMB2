@@ -324,10 +324,70 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Scroll Reveal Observer (Sections + Hand-Drawn SVG Arrows)
+     5. Scroll Reveal Observer, Scroll-Driven Background Ribbon & Hover Spotlight
      ------------------------------------------------------------------------ */
+  function initScrollRibbon() {
+    const paths = document.querySelectorAll(".bg-ribbon-path, .bg-ribbon-path--echo");
+    if (!paths.length) return;
+
+    const lengths = Array.from(paths).map((p) => {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = `${len * 0.82}`;
+      return len;
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      paths.forEach((p) => {
+        p.style.strokeDashoffset = "0";
+      });
+      return;
+    }
+
+    let ticking = false;
+    function updateRibbon() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      paths.forEach((p, idx) => {
+        const len = lengths[idx];
+        const startOffset = idx === 0 ? 0.82 : 0.88;
+        p.style.strokeDashoffset = `${len * startOffset * (1 - progress)}`;
+      });
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateRibbon);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateRibbon();
+  }
+
+  function initCardSpotlights() {
+    if (window.matchMedia("(hover: none)").matches) return;
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        const card = e.target.closest(
+          ".testimonial-card, .press-card, .food-photo-card, .gallery-tile, .schedule-card"
+        );
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
   function initScrollReveals() {
-    const targets = document.querySelectorAll(".reveal-up, .curved-arrow-wrap");
+    const targets = document.querySelectorAll(".reveal-up, .curved-arrow-wrap, .editorial-divider");
     if (!targets.length) return;
 
     if (!("IntersectionObserver" in window)) {
@@ -337,14 +397,19 @@
 
     const observer = new IntersectionObserver(
       (entries) => {
+        let batchIdx = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            if (entry.target.classList.contains("reveal-up")) {
+              entry.target.style.transitionDelay = `${Math.min(batchIdx * 75, 240)}ms`;
+              batchIdx += 1;
+            }
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12 }
     );
 
     targets.forEach((el) => observer.observe(el));
@@ -369,5 +434,7 @@
     initAboutPillars();
     initContactForm();
     initScrollReveals();
+    initScrollRibbon();
+    initCardSpotlights();
   });
 })();
