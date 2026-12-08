@@ -26,10 +26,11 @@
   --rule-strong: rgba(246, 239, 228, 0.78);
   --rule-dark: #14100d;
 
-  /* Typography */
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-meta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography — Exact Pali Bhavan Prototype Stack */
+  --font-display: "Gloock", Georgia, serif;
+  --font-editorial: "Spectral", Georgia, serif;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-rating: "Irish Grover", Georgia, serif;
 
   /* Layout & Radii */
   --max-w: 1220px;
@@ -59,8 +60,8 @@ body {
   margin: 0;
   background-color: var(--bg-ochre);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: var(--font-editorial);
+  font-size: 16.5px;
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
@@ -115,13 +116,13 @@ button {
    Typography Helpers & Signature Motifs
    ========================================================================== */
 .eyebrow {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
-  opacity: 0.85;
+  opacity: 0.88;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -133,11 +134,10 @@ button {
 }
 
 .display-serif {
-  font-family: var(--font-serif);
-  font-variation-settings: "SOFT" 45;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -228,9 +228,9 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-editorial);
+  font-size: 0.94rem;
+  font-weight: 400;
   letter-spacing: 0.02em;
   padding: 0.78rem 1.55rem;
   border-radius: 4px;
@@ -279,8 +279,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: var(--font-editorial);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   padding: 0.4rem 0.2rem;
   border-bottom: 1.5px solid transparent;
   transition: gap 0.25s var(--ease-editorial), border-color 0.25s ease;
@@ -298,8 +299,8 @@ button {
   background: var(--ink);
   color: var(--butter-yellow);
   font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   overflow: hidden;
@@ -516,7 +517,7 @@ button {
 }
 
 .wordmark__title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -553,8 +554,9 @@ section[id] {
 }
 
 .desktop-nav a {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-family: var(--font-editorial);
+  font-size: 0.96rem;
+  font-weight: 600;
   position: relative;
   padding-block: 0.25rem;
 }
@@ -689,9 +691,9 @@ section[id] {
 }
 
 .nav-drawer__links a {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.6vw, 3.3rem);
-  font-weight: 600;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  font-weight: 700;
   line-height: 1.12;
   display: inline-flex;
   align-items: baseline;
@@ -801,9 +803,9 @@ section[id] {
 
 .hero-visual__caption {
   color: var(--butter-yellow);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.8rem, 3.2vw, 2.75rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.05;
 }
 
@@ -815,12 +817,11 @@ section[id] {
 }
 
 .hero-copy__title {
-  font-family: var(--font-serif);
-  font-variation-settings: "SOFT" 50;
+  font-family: var(--font-display);
   font-size: clamp(2.65rem, 5.2vw, 4.45rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -918,9 +919,9 @@ section[id] {
 }
 
 .story-split__body h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.4vw, 2.85rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.08;
   margin: 0 0 0.9rem;
 }
@@ -1009,11 +1010,11 @@ section[id] {
 
 .testimonial-card__meta {
   padding: 0.65rem;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.7rem;
+  font-family: var(--font-rating);
+  font-size: 0.84rem;
   line-height: 1.45;
-  font-weight: 500;
+  font-weight: 400;
+  color: #ffffff;
 }
 
 .testimonial-card__right {
@@ -1024,17 +1025,17 @@ section[id] {
 }
 
 .testimonial-card__author {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--butter-yellow);
-  margin: 0;
+  margin: 0 0 0.35rem;
 }
 
 .testimonial-card__quote {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-style: italic;
+  font-family: var(--font-editorial);
+  font-size: 1.06rem;
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 4px;
   color: #ffffff;
@@ -1042,9 +1043,11 @@ section[id] {
 }
 
 .testimonial-card__text {
-  font-size: 0.88rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.86rem;
   line-height: 1.55;
-  color: rgba(246, 239, 228, 0.9);
+  color: rgba(246, 239, 228, 0.94);
   margin: 0;
 }
 
@@ -1090,10 +1093,9 @@ section[id] {
 }
 
 .menu-stars-title {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
-  letter-spacing: 0.14em;
+  font-family: var(--font-editorial);
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 700;
   margin: 0;
@@ -1190,7 +1192,7 @@ section[id] {
 }
 
 .menu-star-card__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 700;
   line-height: 1.15;
@@ -1303,8 +1305,8 @@ section[id] {
 }
 
 .press-quote {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-editorial);
+  font-weight: 400;
   font-size: clamp(1.5rem, 2.8vw, 2.2rem);
   margin: 1rem 0 0.45rem;
 }
@@ -1339,26 +1341,27 @@ section[id] {
 }
 
 .press-card__source {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--bg-ochre-deep);
   display: block;
   margin-bottom: 0.55rem;
 }
 
 .press-card__title {
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
   line-height: 1.18;
   margin: 0 0 0.75rem;
 }
 
 .press-card__excerpt {
-  font-size: 0.9rem;
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
   color: var(--ink-soft);
   margin: 0 0 1.25rem;
 }
@@ -1368,9 +1371,8 @@ section[id] {
   border: 1.5px solid var(--ink);
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.76rem;
+  font-family: var(--font-editorial);
+  font-size: 0.85rem;
   text-transform: lowercase;
   padding: 0.48rem 1rem;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -1444,7 +1446,7 @@ section[id] {
 }
 
 .footer-wordmark {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.5vw, 3.4rem);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1459,7 +1461,8 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  font-size: 1.02rem;
+  font-family: var(--font-editorial);
+  font-size: 1.06rem;
   font-weight: 600;
 }
 
@@ -1621,7 +1624,7 @@ section[id] {
 }
 
 .schedule-card h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.5rem;
   margin: 0.35rem 0 0.5rem;
 }
@@ -1648,7 +1651,7 @@ section[id] {
 }
 
 .contact-info-card h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 2rem;
   color: var(--butter-yellow);
   margin: 0 0 1rem;
