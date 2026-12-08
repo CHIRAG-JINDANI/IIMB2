@@ -102,12 +102,12 @@ window.SITE_DATA = {
     }
   ],
 
-  /* Top Curated & Trimmed Guest Testimonials */
+  /* Top Curated & Full-Length Guest Testimonials */
   testimonials: [
     {
       author: "Dhairya Gandhi",
       quote: "Aesthetically pleasing, calm, low-light ambience—every cuisine hits different.",
-      review: "Loved the paneer starter—truly different and flavourful. Calm low-light atmosphere with humble, grounded hospitality from Meenakshi & Mahesh. Easily a 10/10 evening.",
+      review: "The place is absolutely so good, and the food is totally worth it—every cuisine hits different. I personally loved the paneer starter, which was truly distinct and deeply flavourful. The atmosphere is calm and aesthetically pleasing with a warm low-light ambience, and the hospitality makes it even better. Every staff member who served us—especially Meenakshi & Mahesh—was humble, grounded, and attentive. Easily a 10/10 experience from start to finish.",
       ratings: {
         Food: "5/5",
         Service: "5/5",
@@ -118,7 +118,7 @@ window.SITE_DATA = {
     {
       author: "Yash Thakkar",
       quote: "Sitting beside the waterfall surrounded by lush greenery—an absolute gem.",
-      review: "The waterfall and greenery feel genuinely natural—wonderful for both couples and family dining. From Crispy Veg Bao and Vietnamese Iced Coffee to Stuffed Ravioli and Paneer Tikka Lasagna, everything arrived right on time.",
+      review: "An absolute gem in Vadodara. The ambience is cozy and inviting—equally wonderful for couples and families with a dedicated family dining area. Sitting beside the waterfall surrounded by lush, well-maintained greenery feels remarkably natural and relaxing. Dipak, Anand, and Rahul took wonderful care of our table, and every dish stood out: Crispy Veg Bao, Vietnamese Iced Coffee, Stuffed Ravioli Pasta, and the rich Paneer Tikka Lasagna with Masala Garlic Naan.",
       ratings: {
         Food: "5/5",
         Service: "5/5",
@@ -129,7 +129,7 @@ window.SITE_DATA = {
     {
       author: "Doshi Aanal",
       quote: "The kind of spot where you lose track of time.",
-      review: "Generous portions, prompt service, and a laid-back, feel-good energy that genuinely feels like a little escape—equally inviting for family dinners, date nights, or catching up with friends.",
+      review: "Creek Yard truly stands out for generous portions, consistent food quality, and genuinely warm, prompt service that makes you feel right at home. The cozy seating and soothing outdoor energy create a laid-back escape where you almost don't want to leave once you settle in. Whether you are planning a wholesome family dinner, a romantic date night, or a lively celebration with friends, the atmosphere effortlessly adapts to the evening.",
       ratings: {
         Food: "5/5",
         Service: "5/5",
