@@ -1,15 +1,15 @@
 /* ==========================================================================
-   GANPATI BAKERS — Interactive UI, Carousel, Tray & Page Modules
+   CREEK YARD — Interactive UI, Carousel, Table Tray & Page Modules
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const DATA = window.BAKERY_DATA;
-  const TRAY_KEY = "ganpati_bakers_tray_v1";
+  const DATA = window.SITE_DATA;
+  const TRAY_KEY = "creekyard_table_list_v1";
 
   /* ------------------------------------------------------------------------
-     1. Tray State (Persisted Across All Pages)
+     1. Shortlist / Table Tray State (Persisted Across All Pages)
      ------------------------------------------------------------------------ */
   function loadTray() {
     try {
@@ -66,7 +66,7 @@
 
     if (tray.length === 0) {
       listEl.innerHTML =
-        '<p style="opacity:0.72;margin:1rem 0;">Your bakehouse tray is empty. Add pastries, breads, or tea cakes to build an inquiry list.</p>';
+        '<p style="opacity:0.72;margin:1rem 0;">Your table shortlist is empty. Add starters, pizzas, pastas, or coolers to attach to a table booking.</p>';
       subtotalEl.textContent = "₹ 0";
       return;
     }
@@ -79,7 +79,7 @@
           <div class="tray-item">
             <div>
               <strong style="font-family:var(--font-serif);font-size:1.12rem;">${escapeHtml(item.name)}</strong>
-              <div style="font-family:var(--font-mono);font-size:0.78rem;opacity:0.78;">₹ ${item.price} each</div>
+              <div style="font-family:var(--font-mono);font-size:0.78rem;opacity:0.78;">₹ ${item.price} approx.</div>
             </div>
             <div class="tray-qty">
               <button type="button" aria-label="Decrease ${escapeHtml(item.name)}" data-qty-id="${escapeHtml(item.id)}" data-delta="-1">−</button>
@@ -244,7 +244,7 @@
         <article class="menu-star-card">
           <div class="menu-star-card__img">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
-            <span class="diet-badge">${item.eggless ? "Eggless" : "Classic"} · ${escapeHtml(item.badge)}</span>
+            <span class="diet-badge">${item.jain ? "Veg · Jain Opt." : "Pure Veg"} · ${escapeHtml(item.badge)}</span>
           </div>
           <div class="menu-star-card__body">
             <span class="menu-star-card__category">${escapeHtml(item.category)}</span>
@@ -252,7 +252,7 @@
             <p class="menu-star-card__desc">${escapeHtml(item.description)}</p>
             <div class="menu-star-card__foot">
               <span class="price-tag">₹ ${item.price}</span>
-              <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Add to Tray</button>
+              <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Shortlist</button>
             </div>
           </div>
         </article>
@@ -300,7 +300,6 @@
       updateCarousel();
     });
 
-    // Touch swipe support on mobile
     let touchStartX = 0;
     track.addEventListener(
       "touchstart",
@@ -363,7 +362,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Subpage Modules (Menu Page, Gallery Page, About Schedule, Contact Form)
+     5. Subpage Modules (Menu Page, Gallery Page, About Pillars, Contact Form)
      ------------------------------------------------------------------------ */
   function initMenuPage() {
     const grid = document.getElementById("fullMenuGrid");
@@ -371,7 +370,7 @@
 
     const pillsWrap = document.getElementById("menuCategoryPills");
     const searchEl = document.getElementById("menuSearch");
-    const egglessEl = document.getElementById("egglessOnly");
+    const jainEl = document.getElementById("jainOnly");
 
     const categories = ["All", ...new Set(DATA.menuItems.map((m) => m.category))];
     let activeCategory = "All";
@@ -396,21 +395,21 @@
 
     function draw() {
       const q = (searchEl?.value || "").trim().toLowerCase();
-      const egglessOnly = Boolean(egglessEl?.checked);
+      const jainOnly = Boolean(jainEl?.checked);
 
       const filtered = DATA.menuItems.filter((item) => {
         const matchCat = activeCategory === "All" || item.category === activeCategory;
-        const matchEgg = !egglessOnly || item.eggless;
+        const matchJain = !jainOnly || item.jain;
         const matchQ =
           !q ||
           item.name.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q);
-        return matchCat && matchEgg && matchQ;
+        return matchCat && matchJain && matchQ;
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;font-size:1.05rem;">No items matched your filter. Try clearing the search box.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;font-size:1.05rem;">No dishes matched your filter. Try clearing the search box.</p>`;
         return;
       }
 
@@ -420,7 +419,7 @@
           <article class="menu-star-card" style="flex:unset;">
             <div class="menu-star-card__img">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
-              <span class="diet-badge">${item.eggless ? "Eggless" : "Classic"} · ${escapeHtml(item.badge)}</span>
+              <span class="diet-badge">${item.jain ? "Veg · Jain Opt." : "Pure Veg"} · ${escapeHtml(item.badge)}</span>
             </div>
             <div class="menu-star-card__body">
               <span class="menu-star-card__category">${escapeHtml(item.category)}</span>
@@ -428,7 +427,7 @@
               <p class="menu-star-card__desc">${escapeHtml(item.description)}</p>
               <div class="menu-star-card__foot">
                 <span class="price-tag">₹ ${item.price}</span>
-                <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Add to Tray</button>
+                <button type="button" class="btn-tray-add" data-add-id="${escapeHtml(item.id)}">+ Shortlist</button>
               </div>
             </div>
           </article>
@@ -438,7 +437,7 @@
     }
 
     searchEl?.addEventListener("input", draw);
-    egglessEl?.addEventListener("change", draw);
+    jainEl?.addEventListener("change", draw);
     draw();
   }
 
@@ -502,10 +501,10 @@
     draw();
   }
 
-  function initAboutSchedule() {
-    const wrap = document.getElementById("ovenScheduleGrid");
+  function initAboutPillars() {
+    const wrap = document.getElementById("experiencePillarsGrid");
     if (!wrap || !DATA) return;
-    wrap.innerHTML = DATA.ovenSchedule
+    wrap.innerHTML = DATA.experiencePillars
       .map(
         (slot) => `
         <article class="schedule-card reveal-up">
@@ -528,7 +527,7 @@
       const tray = loadTray();
       if (tray.length) {
         const lines = tray.map((t) => `- ${t.qty}x ${t.name} (₹${t.price * t.qty})`).join("\n");
-        notesEl.value = `Tray Inquiry:\n${lines}\n\nPreferred pickup date/time: `;
+        notesEl.value = `Table Dish Shortlist:\n${lines}\n\nPreferred seating (Waterfall Patio / Indoor Booth) & guest count: `;
       }
     }
 
@@ -546,9 +545,9 @@
 
       if (feedback) {
         feedback.innerHTML = `
-          <strong>Inquiry Logged for ${escapeHtml(name)}</strong><br/>
-          Category: ${escapeHtml(type)} · Requested Date: ${escapeHtml(date)}.<br/>
-          Our bakehouse counter confirms custom &amp; pre-order requests within 2 business hours.
+          <strong>Reservation / Inquiry Logged for ${escapeHtml(name)}</strong><br/>
+          Type: ${escapeHtml(type)} · Requested Date: ${escapeHtml(date)}.<br/>
+          Our hospitality desk will confirm seating availability shortly.
         `;
         feedback.classList.add("is-shown");
       }
@@ -593,7 +592,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* Boot */
   document.addEventListener("DOMContentLoaded", () => {
     renderTray();
     initNavigation();
@@ -603,7 +601,7 @@
     renderPressCards();
     initMenuPage();
     initGalleryPage();
-    initAboutSchedule();
+    initAboutPillars();
     initContactForm();
     initScrollReveals();
   });

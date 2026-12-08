@@ -1,169 +1,168 @@
 /* ==========================================================================
-   GANPATI BAKERS — Centralized Content & Media Data
+   CREEK YARD (Creekyard Cafe & Restaurant, Vadodara) — Content & Media Data
    --------------------------------------------------------------------------
-   Swap images, testimonials, menu items, and press stories right here
-   without touching HTML structure.
+   Swap photo paths in assets/images/ once curated photography is ready.
    ========================================================================== */
 
-window.BAKERY_DATA = {
+window.SITE_DATA = {
   brand: {
-    name: "Ganpati Bakers",
-    tagline: "Small-Batch Bakehouse & Neighbourhood Patisserie",
-    established: "Est. 2012",
-    city: "Bandra West, Mumbai",
-    address: "14 Chapel Road, Near St. Stephen Steps, Bandra West, Mumbai 400050",
-    hours: "Tue – Sun · 7:30 AM – 9:30 PM (Closed Mondays)",
-    phone: "+91 22 2640 0198",
-    email: "hello@ganpatibakers.example",
+    name: "Creek Yard",
+    tagline: "Nature-Framed Cafe & All-Vegetarian Kitchen",
+    established: "Bhayli · Vadodara",
+    city: "Bhayli, Vadodara",
+    address: "Behind Devasay Regaliya, Opp. Anjana Hospital, Laxmipura – Bhayli, Vadodara",
+    hours: "Daily · 12:00 PM – Late Night (Weekend Live Music)",
+    phone: "+91 265 240 0198",
+    email: "hello@creekyard.example",
     instagram: "https://instagram.com",
-    facebook: "https://facebook.com"
+    facebook: "https://www.facebook.com/61569467138485"
   },
 
-  /* 7 Signature Menu Stars for the Horizontal Carousel + Full Menu Page */
+  /* Curated Signature Dishes & Drinks (from verified guest highlights) */
   menuItems: [
     {
-      id: "cardamom-croissant",
-      name: "Malabar Cardamom Croissant",
-      category: "Laminated Pastries",
-      price: 220,
-      eggless: true,
-      badge: "Morning Batch",
-      description: "27-layer cultured butter laminated dough brushed with toasted green cardamom syrup.",
+      id: "surkh-paneer-tikka",
+      name: "Surkh Paneer Ka Tikka",
+      category: "Tandoor & Starters",
+      price: 395,
+      jain: true,
+      badge: "Guest Favourite",
+      description: "Char-kissed cottage cheese marinated in smoked Kashmiri chilli, hung curd, and warm spices.",
       image: "assets/images/menu-croissants.svg"
     },
     {
-      id: "hazelnut-torte",
-      name: "Dark Cacao & Fig Torte",
-      category: "Celebration Cakes",
-      price: 1450,
-      eggless: true,
-      badge: "Signature Cake",
-      description: "70% Idukki dark chocolate sponge layered with roasted hazelnut praline and caramelized figs.",
+      id: "stuffed-ravioli-pasta",
+      name: "Stuffed Ravioli Pasta",
+      category: "Italian & Wood-Fired",
+      price: 465,
+      jain: true,
+      badge: "Must-Try",
+      description: "Delicate hand-folded pasta pillows tossed in slow-simmered roasted tomato & basil cream.",
       image: "assets/images/menu-cake.svg"
     },
     {
-      id: "country-sourdough",
-      name: "36-Hour Country Sourdough",
-      category: "Artisan Breads",
-      price: 340,
-      eggless: true,
-      badge: "Stone-Milled",
-      description: "Naturally leavened wild-fermented loaf with blistered amber crust and open custard crumb.",
+      id: "city-garden-pizza",
+      name: "City Garden & Diavola Pizza",
+      category: "Italian & Wood-Fired",
+      price: 520,
+      jain: true,
+      badge: "Thin Crust",
+      description: "Crisp blistered crust topped with charred garden vegetables, mozzarella, and house herb oil.",
+      image: "assets/images/menu-teatime.svg"
+    },
+    {
+      id: "crispy-veg-bao",
+      name: "Crispy Veg Bao & Ramen",
+      category: "Asian Kitchen",
+      price: 380,
+      jain: false,
+      badge: "Evening Hit",
+      description: "Pillow-soft steamed bao filled with crisp glazed vegetables, pickled radish, and sesame.",
       image: "assets/images/menu-croissants.svg"
     },
     {
-      id: "pistachio-tea-cake",
-      name: "Saffron Pistachio Tea Loaf",
-      category: "Tea-Time Classics",
-      price: 480,
-      eggless: true,
-      badge: "4 PM Chai Tray",
-      description: "Tender almond-crumb loaf steeped in Kashmiri saffron milk and crowned with crushed Iranian pistachios.",
+      id: "paneer-tikka-lasagna",
+      name: "Paneer Tikka Lasagna",
+      category: "Signature Mains",
+      price: 540,
+      jain: false,
+      badge: "House Special",
+      description: "Layered pasta sheets baked with smoky tandoori paneer, spiced makhani reduction, and blistered cheese.",
+      image: "assets/images/menu-cake.svg"
+    },
+    {
+      id: "lakhnavi-chaap-paratha",
+      name: "Lakhnavi Chaap & Laccha",
+      category: "Signature Mains",
+      price: 450,
+      jain: false,
+      badge: "Slow-Cooked",
+      description: "Velvety saffron-spiced soya chaap paired with flaky, buttered multi-layered laccha paratha.",
       image: "assets/images/menu-teatime.svg"
     },
     {
-      id: "masala-khari-puff",
-      name: "Flaky Jeera Puff & Khari Box",
-      category: "Tea-Time Classics",
+      id: "vietnamese-iced-coffee",
+      name: "Vietnamese Iced & Black Beetle",
+      category: "Craft Beverages",
       price: 260,
-      eggless: true,
-      badge: "Daily Classic",
-      description: "Hand-folded crisp puff sheets baked golden with roasted cumin and sea salt.",
-      image: "assets/images/menu-teatime.svg"
-    },
-    {
-      id: "brioche-maska-bun",
-      name: "Salted Cultured Maska Bun",
-      category: "Artisan Breads",
-      price: 165,
-      eggless: true,
-      badge: "Irani Café Tribute",
-      description: "Feather-light sweet milk bun split warm and whipped with house-cultured salted butter.",
+      jain: true,
+      badge: "Barista & Bar",
+      description: "Slow-dripped dark roast over condensed milk alongside our signature house botanical coolers.",
       image: "assets/images/hero-interior.svg"
     },
     {
-      id: "rose-tres-leches",
-      name: "Gulkand Tres Leches Tin",
-      category: "Celebration Cakes",
-      price: 540,
-      eggless: true,
-      badge: "House Favorite",
-      description: "Vanilla bean sponge soaked in rose-infused three-milk custard with pistachio crumble.",
+      id: "aamoor-mango-special",
+      name: "AAMour Mango & Baklava Chaat",
+      category: "Seasonal & Desserts",
+      price: 340,
+      jain: true,
+      badge: "Seasonal Special",
+      description: "Crisp filo layers, roasted pistachios, and seasonal summer mango delicacies crafted in-house.",
       image: "assets/images/menu-cake.svg"
-    },
-    {
-      id: "jaggery-oat-cookies",
-      name: "Spiced Jaggery & Ginger Cookies",
-      category: "Tea-Time Classics",
-      price: 310,
-      eggless: true,
-      badge: "Tin of 10",
-      description: "Crisp brown-butter cookies sweetened with Kolhapuri jaggery and candied ginger.",
-      image: "assets/images/menu-teatime.svg"
     }
   ],
 
-  /* Staggered Burgundy Testimonial Cards (replace easily with your own) */
+  /* Top Curated & Trimmed Guest Testimonials */
   testimonials: [
     {
-      author: "Aarav Kulkarni",
-      quote: "The 7:30 AM croissant tray is worth crossing town for.",
-      review: "Warm timber tables, polite staff, and zero pretentiousness. Their cardamom croissant shatters cleanly and still tastes light alongside black coffee.",
+      author: "Dhairya Gandhi",
+      quote: "Aesthetically pleasing, calm, low-light ambience—every cuisine hits different.",
+      review: "Loved the paneer starter—truly different and flavourful. Calm low-light atmosphere with humble, grounded hospitality from Meenakshi & Mahesh. Easily a 10/10 evening.",
       ratings: {
         Food: "5/5",
-        Craft: "5/5",
-        Warmth: "5/5"
+        Service: "5/5",
+        Atmosphere: "5/5"
       },
       image: "assets/images/hero-interior.svg"
     },
     {
-      author: "Meera Deshmukh",
-      quote: "A perfect setting for unhurried Sunday mornings.",
-      review: "Ordered an eggless Dark Cacao & Fig cake for my parents' anniversary—everyone asked which patisserie made it. The crumb was rich without being overly sweet.",
+      author: "Yash Thakkar",
+      quote: "Sitting beside the waterfall surrounded by lush greenery—an absolute gem.",
+      review: "The waterfall and greenery feel genuinely natural—wonderful for both couples and family dining. From Crispy Veg Bao and Vietnamese Iced Coffee to Stuffed Ravioli and Paneer Tikka Lasagna, everything arrived right on time.",
       ratings: {
         Food: "5/5",
-        Craft: "5/5",
-        Warmth: "5/5"
+        Service: "5/5",
+        Atmosphere: "5/5"
       },
       image: "assets/images/story-chandeliers.svg"
     },
     {
-      author: "Rohan & Rhea Mehta",
-      quote: "Feels like stepping into an heirloom neighbourhood bakehouse.",
-      review: "From the framed archival photographs on the wall to the warm maska buns and saffron tea cake at four o'clock, every detail feels deeply personal.",
+      author: "Doshi Aanal",
+      quote: "The kind of spot where you lose track of time.",
+      review: "Generous portions, prompt service, and a laid-back, feel-good energy that genuinely feels like a little escape—equally inviting for family dinners, date nights, or catching up with friends.",
       ratings: {
         Food: "5/5",
-        Craft: "5/5",
-        Warmth: "5/5"
+        Service: "5/5",
+        Atmosphere: "5/5"
       },
       image: "assets/images/story-gallery-wall.svg"
     }
   ],
 
-  /* "The Talk of the Town" White Black-Bordered Press Cards */
+  /* "The Talk of the Town" — Verified Rankings & Press Mentions */
   pressFeatures: [
     {
-      id: "press-grid",
-      source: "neighbourhood.guide",
-      title: "On The Street: Inside Ganpati Bakers",
-      excerpt: "Tucked behind cane-backed chairs and warm pendant globes, this small-batch bakehouse turns daily bread into a slow neighbourhood ritual.",
-      fullArticle: "Opening its shutters just past sunrise, Ganpati Bakers avoids loud neon signage in favour of the unmistakable aroma of browned butter and stone-milled sourdough. Their open pastry counter invites regulars to linger over flaky cardamom croissants, saffron tea cakes, and seasonal fruit tarts.",
+      id: "press-dinecard",
+      source: "DineCard · Vadodara Lists",
+      title: "#1 Late-Night Spot & #2 Family Dining in Vadodara",
+      excerpt: "Ranked at the top of Vadodara's late-night dining guide and #2 runner-up among the city's best family-friendly restaurants.",
+      fullArticle: "Recognized by DineCard across two major Vadodara categories, Creek Yard pairs spacious outdoor garden and waterfall seating with an all-vegetarian menu spanning Indian tandoors, Italian pastas, and late-evening coffee.",
       image: "assets/images/hero-interior.svg"
     },
     {
-      id: "press-journal",
-      source: "Reviewed by Culinary Dispatch",
-      title: "Ganpati Bakers — Craft Rooted in Warmth",
-      excerpt: "Where 36-hour fermented country loaves share counter space with nostalgic Irani-style maska buns and eggless celebration tortes.",
-      fullArticle: "Few local bakeries balance European lamination technique with Indian pantry soul as effortlessly as Ganpati Bakers. Highlights include the Salted Cultured Maska Bun and the 70% Idukki Cacao Torte, both crafted without artificial stabilizers.",
+      id: "press-masterarc",
+      source: "Masterarc · Nature-Friendly Cafes",
+      title: "Vadodara's Standout Nature-Framed Garden Cafe",
+      excerpt: "Highlighted for its tranquil water cascade, open-air boho seating, lush plantation, and cozy photo-worthy corners.",
+      fullArticle: "Featured in Masterarc's roundup of nature-friendly cafes in Vadodara, Creek Yard turns an evening meal into an outdoor retreat—complete with flowing water, warm yellow hut lighting, and weekend acoustic music.",
       image: "assets/images/story-chandeliers.svg"
     },
     {
-      id: "press-weekend",
-      source: "Weekend Table Column",
-      title: "Escape the Rush at Chapel Road's Warmest Oven",
-      excerpt: "Framed black-and-white memories line the ochre walls while fresh four-o'clock tea loaves land straight from the deck oven.",
-      fullArticle: "Whether you drop in for a quick morning espresso and croissant or pre-order custom festive hampers, Ganpati Bakers treats every batch with patience. Watch the chalk board near the counter for live batch drop times.",
+      id: "press-rguru",
+      source: "Restaurant Guru & Wheree",
+      title: "Praised for Aesthetic Design, Ramen & Craft Beverages",
+      excerpt: "Celebrated across city dining guides for its blend of modern architecture, natural greenery, ample parking, and attentive table service.",
+      fullArticle: "Included in Restaurant Guru's Vadodara ramen highlights and praised on Wheree for blending natural water elements with clean contemporary design, Creek Yard offers free 25–30 car parking and Jain-friendly customization.",
       image: "assets/images/story-gallery-wall.svg"
     }
   ],
@@ -171,64 +170,64 @@ window.BAKERY_DATA = {
   /* Gallery Lookbook Tiles */
   galleryItems: [
     {
-      title: "Morning Light & Pastry Counter",
+      title: "Water Cascade & Lush Seating",
       category: "The Space",
-      caption: "Main Timber Counter · 7:30 AM",
+      caption: "Outdoor Waterfall Courtyard · Bhayli",
       image: "assets/images/hero-interior.svg"
     },
     {
-      title: "Warm Globes & Cane Chairs",
+      title: "Warm Yellow Lights & Huts",
       category: "The Space",
-      caption: "Mezzanine Seating Corner",
+      caption: "Evening Patio & Weekend Live Music",
       image: "assets/images/story-chandeliers.svg"
     },
     {
-      title: "Every Frame Holds a Memory",
+      title: "Cozy Corners & Indoor Booths",
       category: "The Space",
-      caption: "Archival Neighbourhood Wall",
+      caption: "Indoor Air-Conditioned Dining",
       image: "assets/images/story-gallery-wall.svg"
     },
     {
-      title: "27-Layer Lamination & Crust",
-      category: "From the Oven",
-      caption: "Cardamom Croissants & Sourdough",
+      title: "Surkh Paneer & Crispy Veg Bao",
+      category: "From the Kitchen",
+      caption: "Charred Tandoor & Asian Starters",
       image: "assets/images/menu-croissants.svg"
     },
     {
-      title: "Idukki Cacao & Caramelized Fig",
-      category: "Celebrations",
-      caption: "Bespoke Celebration Torte",
+      title: "Ravioli, Lasagna & Seasonal AAMour",
+      category: "From the Kitchen",
+      caption: "Handcrafted Mains & Desserts",
       image: "assets/images/menu-cake.svg"
     },
     {
-      title: "The Four O'Clock Chai Tray",
-      category: "From the Oven",
-      caption: "Khari, Maska Buns & Tea Cake",
+      title: "Vietnamese Iced Coffee & Coolers",
+      category: "Craft Beverages",
+      caption: "Sangaria, Black Beetle & Pina-Basil",
       image: "assets/images/menu-teatime.svg"
     }
   ],
 
-  /* Daily Oven Schedule for About Page */
-  ovenSchedule: [
+  /* Experience Highlights / Dining Hours for About Page */
+  experiencePillars: [
     {
-      time: "07:30 AM",
-      title: "Morning Lamination & Buns",
-      items: "Malabar Cardamom Croissants, Pain au Chocolat, Warm Maska Buns & Brewed Chai."
+      time: "NATURE-FRAMED",
+      title: "The Waterfall (Zarnu) & Greenery",
+      items: "Open-air tables tucked beside flowing water, stone bridges, and dense greenery away from city traffic."
     },
     {
-      time: "11:00 AM",
-      title: "Deck Oven Sourdough & Savouries",
-      items: "36-Hour Country Sourdough, Rosemary Focaccia, Crispy Jeera Puffs & Cheese Straws."
+      time: "100% VEGETARIAN",
+      title: "Multi-Cuisine & Jain Kitchen",
+      items: "North Indian tandoors, wood-fired pizzas, handmade ravioli, Asian bao & ramen—with dedicated Jain preparations."
     },
     {
-      time: "04:00 PM",
-      title: "Tea-Time Loaves & Tarts",
-      items: "Saffron Pistachio Tea Loaf, Spiced Jaggery Cookies, Warm Fruit Galettes."
+      time: "WEEKENDS",
+      title: "Live Acoustic Evenings",
+      items: "Soft yellow lights, live weekend music, candlelight setups, and unhurried late-night coffee & dessert hours."
     },
     {
-      time: "ALL DAY",
-      title: "Pre-Ordered Celebration Cakes",
-      items: "Custom Eggless & Classic Tortes, Tiered Wedding Cakes & Festive Gift Hampers."
+      time: "ALL GROUPS",
+      title: "Family, Dates & 25+ Car Parking",
+      items: "Dedicated family zones, intimate booths, wheelchair access, kid-friendly open space, and free valet-assisted parking."
     }
   ]
 };
