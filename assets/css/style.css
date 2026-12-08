@@ -27,9 +27,9 @@
   --rule-dark: #14100d;
 
   /* Typography */
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-meta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Layout & Radii */
   --max-w: 1220px;
@@ -115,7 +115,8 @@ button {
    Typography Helpers & Signature Motifs
    ========================================================================== */
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -133,8 +134,9 @@ button {
 
 .display-serif {
   font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 45;
   font-weight: 600;
-  line-height: 1.03;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   margin: 0;
 }
@@ -295,7 +297,8 @@ button {
 .top-ticker {
   background: var(--ink);
   color: var(--butter-yellow);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -498,7 +501,8 @@ button {
 }
 
 .carousel-count-note {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   opacity: 0.85;
@@ -525,7 +529,8 @@ section[id] {
 }
 
 .wordmark__sub {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -599,7 +604,8 @@ section[id] {
 .tray-count {
   background: var(--butter-yellow);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   font-weight: 700;
   min-width: 1.35rem;
@@ -694,7 +700,8 @@ section[id] {
 }
 
 .nav-drawer__links a span.num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   color: var(--butter-yellow);
 }
@@ -786,7 +793,8 @@ section[id] {
   border: 1px solid rgba(238, 242, 166, 0.35);
   border-radius: var(--radius-pill);
   padding: 0.4rem 0.9rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
@@ -808,9 +816,10 @@ section[id] {
 
 .hero-copy__title {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+  font-variation-settings: "SOFT" 50;
+  font-size: clamp(2.65rem, 5.2vw, 4.45rem);
   font-weight: 600;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: -0.025em;
   margin: 0;
 }
@@ -845,7 +854,8 @@ section[id] {
 }
 
 .batch-stat__time {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.76rem;
   color: var(--butter-yellow);
   display: block;
@@ -999,7 +1009,8 @@ section[id] {
 
 .testimonial-card__meta {
   padding: 0.65rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
   line-height: 1.45;
   font-weight: 500;
@@ -1079,7 +1090,8 @@ section[id] {
 }
 
 .menu-stars-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(0.92rem, 1.4vw, 1.08rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1151,7 +1163,8 @@ section[id] {
   left: 0.8rem;
   background: var(--ink);
   color: var(--butter-yellow);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1168,7 +1181,8 @@ section[id] {
 }
 
 .menu-star-card__category {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1200,7 +1214,8 @@ section[id] {
 }
 
 .price-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: 0.96rem;
 }
@@ -1324,7 +1339,8 @@ section[id] {
 }
 
 .press-card__source {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1352,7 +1368,8 @@ section[id] {
   border: 1.5px solid var(--ink);
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.76rem;
   text-transform: lowercase;
   padding: 0.48rem 1rem;
@@ -1465,7 +1482,8 @@ section[id] {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.8rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   opacity: 0.85;
 }
@@ -1595,7 +1613,8 @@ section[id] {
 }
 
 .schedule-card__time {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   color: var(--bg-ochre-deep);
   font-weight: 700;
@@ -1655,7 +1674,8 @@ section[id] {
 
 .field label {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;

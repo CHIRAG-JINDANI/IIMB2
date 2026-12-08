@@ -253,7 +253,7 @@
             <img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.title)}" loading="lazy" />
             <figcaption>
               <span>${escapeHtml(g.title)}</span>
-              <span style="font-family:var(--font-mono);font-size:0.72rem;opacity:0.72;">${escapeHtml(g.category)}</span>
+              <span style="font-family:var(--font-sans);font-size:0.72rem;opacity:0.72;">${escapeHtml(g.category)}</span>
             </figcaption>
           </figure>
         `
@@ -271,7 +271,7 @@
         <span class="eyebrow">${escapeHtml(item.category)}</span>
         <h2 class="display-serif display-md" style="margin:0.45rem 0 1rem;">${escapeHtml(item.title)}</h2>
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;border-radius:12px;border:1.5px solid var(--ink);margin-bottom:0.85rem;" />
-        <p style="font-family:var(--font-mono);font-size:0.82rem;margin:0;">${escapeHtml(item.caption)}</p>
+        <p style="font-family:var(--font-sans);font-size:0.82rem;margin:0;">${escapeHtml(item.caption)}</p>
       `);
     });
 
