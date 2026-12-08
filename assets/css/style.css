@@ -19,6 +19,7 @@
   --ink-soft: #3a302a;
   --butter-yellow: #eef2a6;
   --sage: #4a5a44;
+  --creek-teal: #089ab6;
 
   /* Lines & Borders */
   --rule-light: rgba(246, 239, 228, 0.42);
@@ -347,7 +348,54 @@ button {
   min-height: 70px;
 }
 
-/* Typographic Wordmark ONLY (per requirement: no fabricated graphic logo) */
+/* Official Creekyard Brand Logo Plaque */
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  background: #000000;
+  padding: 0.34rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(20, 16, 13, 0.18);
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.brand-logo-link:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .brand-logo-link {
+    padding: 0.28rem 0.55rem;
+  }
+  .brand-logo-img {
+    height: 30px;
+  }
+}
+
+.footer-logo-wrap {
+  display: inline-flex;
+  justify-content: center;
+  background: #000000;
+  padding: 0.85rem 1.6rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--ink);
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 12px 28px rgba(20, 16, 13, 0.22);
+}
+
+.footer-logo-wrap img {
+  height: clamp(46px, 6vw, 66px);
+  width: auto;
+}
+
+/* Typographic Wordmark fallback */
 .wordmark {
   display: flex;
   flex-direction: column;

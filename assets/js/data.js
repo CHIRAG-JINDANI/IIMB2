@@ -15,11 +15,13 @@ window.SITE_DATA = {
     coordinates: "22.3084115, 73.121436",
     googleRating: "4.8 / 5",
     totalReviews: "7,970+",
-    hours: "Daily · 12:00 PM – Late Night (Weekend Live Music)",
+    hours: "Daily · 12:00 PM – 1:00 AM (Weekend Live Music)",
     phone: "+91 265 240 0198",
     email: "hello@creekyard.example",
-    instagram: "https://instagram.com",
-    facebook: "https://www.facebook.com/61569467138485"
+    instagram: "https://www.instagram.com/creekyard.vadodara",
+    facebook: "https://www.facebook.com/61569467138485",
+    bookingDistrict: "https://www.district.in/dining/vadodara/creekyard-bhayli",
+    bookingZomato: "https://www.zomato.com/vadodara/creekyard-bhayli"
   },
 
   /* Curated Signature Dishes & Drinks (from verified guest highlights) */
